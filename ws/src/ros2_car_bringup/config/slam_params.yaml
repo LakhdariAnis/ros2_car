@@ -1,0 +1,72 @@
+# Settings for slam_toolbox, the node that draws the map while the car drives.
+# SLAM = "Simultaneous Localization And Mapping": drawing the room and keeping
+# track of where you are in it, both at the same time. Like walking through a
+# new house with a notebook: you sketch each room and mark where you stand.
+# Change a value, relaunch, and watch the map in RViz.
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+
+    # Names of the frames (coordinate systems) and the lidar topic.
+    # map -> odom is what slam_toolbox adds; Gazebo already gives odom -> base_link.
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    # mapping = build a new map from scratch (localization comes in step 203).
+    mode: mapping
+
+    # --- Settings Anis tunes ---
+
+    # Size of one map square, in metres. 0.05 = 5 cm squares. Smaller = sharper
+    # walls but more work and more memory. 0.1 is coarse, 0.025 is fine.
+    resolution: 0.05
+
+    # How far the car must move (m) or turn (rad) before a scan is added to the
+    # map. Bigger = fewer scans, faster, but a quick turn may be missed.
+    # 0.17 rad is about 10 degrees.
+    minimum_travel_distance: 0.2
+    minimum_travel_heading: 0.17
+
+    # Ignore lidar readings beyond this distance (m). The sensor sees 8 m,
+    # but far readings are less exact. Keep below the lidar's max.
+    max_laser_range: 8.0
+
+    # Shortest gap (s) between two scans that are used. Spin fast and this
+    # is what limits how many scans get in.
+    minimum_time_interval: 0.5
+    # How long (s) to wait for the odom -> base_link position before a scan
+    # is dropped, and how many seconds of positions to keep.
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+
+    # How often (s) slam_toolbox re-publishes the map -> odom correction.
+    transform_publish_period: 0.02
+    # How often (s) the /map picture is rebuilt and published.
+    map_update_interval: 1.0
+
+    # Loop closure: when the car comes back to a known place, the scan is
+    # matched against the old map and small drift is corrected.
+    do_loop_closing: true
+    loop_search_maximum_distance: 3.0
+    loop_match_minimum_chain_size: 10
+
+    # Scan matching: slide each new scan over the map until it fits best.
+    # Search window: how far (m) and how much rotation (rad) is tried.
+    # Bigger window = survives faster spins but costs CPU.
+    use_scan_matching: true
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+    minimum_distance_penalty: 0.5
+    angle_variance_penalty: 1.0
+
+    # Keep the last N scans in the matching buffer.
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+
+    # Small-room sized map. It grows when needed.
+    debug_logging: false
+    throttle_scans: 1
+    stack_size_to_use: 40000000
+    enable_interactive_mode: false
