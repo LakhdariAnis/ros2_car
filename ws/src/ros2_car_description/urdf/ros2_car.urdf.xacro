@@ -18,6 +18,9 @@
   <xacro:property name="wheel_width" value="0.026"/>
   <xacro:property name="wheel_x" value="0.08"/>
   <xacro:property name="wheel_y" value="${body_width / 2 + wheel_width / 2}"/>
+  <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning. -->
+  <xacro:property name="max_linear" value="0.5"/>
+  <xacro:property name="max_angular" value="3.0"/>
 
   <material name="blue"><color rgba="0.2 0.4 0.8 1"/></material>
   <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
@@ -76,6 +79,38 @@
   <xacro:wheel name="front_right" x="${wheel_x}" y="${-wheel_y}"/>
   <xacro:wheel name="rear_left" x="${-wheel_x}" y="${wheel_y}"/>
   <xacro:wheel name="rear_right" x="${-wheel_x}" y="${-wheel_y}"/>
+
+  <!--
+    Drive. Everything inside <gazebo> is for Gazebo only; RViz skips it.
+    DiffDrive = "differential drive": no steering wheel, the car turns by
+    running the left wheels and the right wheels at different speeds, like
+    the old real car did. It listens for a Twist (speed forward + speed of
+    turning) on /cmd_vel, spins the 4 wheels, and reports where it thinks
+    the car is on /odom and /tf ("odometry" = position counted from how much
+    the wheels have turned).
+  -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>front_left_wheel_joint</left_joint>
+      <left_joint>rear_left_wheel_joint</left_joint>
+      <right_joint>front_right_wheel_joint</right_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+      <!-- Distance between the left and right wheels; needed to turn a
+           "turn this fast" command into wheel speeds. -->
+      <wheel_separation>${2 * wheel_y}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <max_linear_velocity>${max_linear}</max_linear_velocity>
+      <min_linear_velocity>${-max_linear}</min_linear_velocity>
+      <max_angular_velocity>${max_angular}</max_angular_velocity>
+      <min_angular_velocity>${-max_angular}</min_angular_velocity>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+  </gazebo>
 
   <!-- Sensor mounts. "fixed" joints never move: the sensors are bolted on. -->
 
