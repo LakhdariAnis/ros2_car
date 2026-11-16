@@ -169,6 +169,22 @@
     <child link="camera_link"/>
     <origin xyz="${body_length / 2 + 0.01} 0 0.01"/>
   </joint>
+  <!-- The camera: 640 x 480 pictures, 15 a second, 80 degree view.
+       Kept small so the graphics card keeps up with the lidar at the same time. -->
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <topic>/camera/image_raw</topic>
+      <gz_frame_id>camera_link</gz_frame_id>
+      <update_rate>15</update_rate>
+      <always_on>true</always_on>
+      <camera>
+        <camera_info_topic>/camera/camera_info</camera_info_topic>
+        <horizontal_fov>1.396</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.05</near><far>20</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
 
   <!-- IMU at the centre of the body. -->
   <link name="imu_link"/>
@@ -176,5 +192,15 @@
     <parent link="base_link"/>
     <child link="imu_link"/>
   </joint>
+  <!-- The IMU: measures how the car speeds up and turns, 100 times a second.
+       Standing still it still feels gravity, so z reads about 9.8 m/s^2. -->
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <topic>/imu/data</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+      <update_rate>100</update_rate>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
 
 </robot>

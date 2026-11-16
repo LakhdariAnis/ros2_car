@@ -18,11 +18,15 @@ def generate_launch_description():
     robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
     bridge = os.path.join(get_package_share_directory('ros2_car_bringup'),
                           'config', 'bridge.yaml')
+    rviz_config = os.path.join(get_package_share_directory('ros2_car_bringup'),
+                               'rviz', 'sim.rviz')
     gui = LaunchConfiguration('gui')
 
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true',
                               description='false = no Gazebo window'),
+        DeclareLaunchArgument('rviz', default_value='false',
+                              description='true = also open RViz with the sensor view'),
         # -r starts the simulation running. With the window, one program does both
         # jobs; with gui:=false, -s runs only the simulation "server".
         ExecuteProcess(cmd=['gz', 'sim', '-r', world], output='screen',
@@ -44,4 +48,7 @@ def generate_launch_description():
         Node(package='ros_gz_sim', executable='create', output='screen',
              arguments=['-world', 'room', '-name', 'ros2_car',
                         '-topic', 'robot_description', '-z', '0.1']),
+        # RViz shows what ROS 2 receives: lidar dots, camera picture, the car.
+        Node(package='rviz2', executable='rviz2', arguments=['-d', rviz_config],
+             parameters=[{'use_sim_time': True}], condition=IfCondition(LaunchConfiguration('rviz'))),
     ])
