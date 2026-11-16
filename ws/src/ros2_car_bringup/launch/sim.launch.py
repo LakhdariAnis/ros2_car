@@ -16,6 +16,8 @@ def generate_launch_description():
     model = os.path.join(get_package_share_directory('ros2_car_description'),
                          'urdf', 'ros2_car.urdf.xacro')
     robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
+    bridge = os.path.join(get_package_share_directory('ros2_car_bringup'),
+                          'config', 'bridge.yaml')
     gui = LaunchConfiguration('gui')
 
     return LaunchDescription([
@@ -27,8 +29,15 @@ def generate_launch_description():
                        condition=IfCondition(gui)),
         ExecuteProcess(cmd=['gz', 'sim', '-r', '-s', world], output='screen',
                        condition=UnlessCondition(gui)),
+        # Gazebo and ROS 2 speak different languages (gz.msgs vs ROS messages).
+        # The bridge translates, one topic per line of bridge.yaml.
+        Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen',
+             parameters=[{'config_file': bridge, 'use_sim_time': True}]),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': robot_description,
+                          # Use Gazebo's clock (/clock), not the wall clock,
+                          # so every node agrees on "now" even when the
+                          # simulation runs slower or is paused.
                           'use_sim_time': True}]),
         # Reads the model from /robot_description and spawns it in world "room".
         # z = 0.1 drops it a few cm so it settles on the floor.
