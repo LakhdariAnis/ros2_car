@@ -126,6 +126,36 @@
     <child link="lidar_link"/>
     <origin xyz="0 0 ${body_height / 2 + 0.015}"/>
   </joint>
+  <!--
+    The lidar itself. It spins a laser beam once around and measures how far
+    away the walls are in each direction: 360 distances, 10 times a second.
+    gpu_lidar = Gazebo draws the scan on the graphics card. Range 0.12-8 m is
+    like a cheap RPLidar A1. gz_frame_id names the frame the scan is drawn
+    from in RViz.
+  -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <min_angle>${-pi}</min_angle>
+            <max_angle>${pi}</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>8.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
 
   <!-- Camera at the front edge, looking forward. -->
   <link name="camera_link">
