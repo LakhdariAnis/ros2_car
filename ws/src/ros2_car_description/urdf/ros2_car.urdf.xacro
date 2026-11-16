@@ -126,30 +126,6 @@
     <child link="lidar_link"/>
     <origin xyz="0 0 ${body_height / 2 + 0.015}"/>
   </joint>
-  <!-- The real sensor on lidar_link. Gazebo spins a laser 360 degrees and
-       sends the distances on gz topic "scan". -->
-  <gazebo reference="lidar_link">
-    <sensor name="lidar" type="gpu_lidar">
-      <topic>scan</topic>
-      <gz_frame_id>lidar_link</gz_frame_id>
-      <update_rate>10</update_rate>
-      <always_on>true</always_on>
-      <visualize>true</visualize>
-      <lidar>
-        <scan>
-          <horizontal>
-            <samples>360</samples>
-            <min_angle>${-pi}</min_angle>
-            <max_angle>${pi}</max_angle>
-          </horizontal>
-        </scan>
-        <range>
-          <min>0.12</min>
-          <max>8.0</max>
-        </range>
-      </lidar>
-    </sensor>
-  </gazebo>
   <!--
     The lidar itself. It spins a laser beam once around and measures how far
     away the walls are in each direction: 360 distances, 10 times a second.
@@ -193,29 +169,6 @@
     <child link="camera_link"/>
     <origin xyz="${body_length / 2 + 0.01} 0 0.01"/>
   </joint>
-  <!-- Same pattern: a camera sensor on camera_link. Gazebo draws the view and
-       sends it on gz topic "camera/image_raw"; the lens data (camera_info)
-       goes out next to it on "camera/camera_info". -->
-  <gazebo reference="camera_link">
-    <sensor name="camera" type="camera">
-      <topic>camera/image_raw</topic>
-      <gz_frame_id>camera_link</gz_frame_id>
-      <update_rate>15</update_rate>
-      <always_on>true</always_on>
-      <camera>
-        <horizontal_fov>1.085</horizontal_fov>
-        <image>
-          <width>640</width>
-          <height>480</height>
-          <format>R8G8B8</format>
-        </image>
-        <clip>
-          <near>0.05</near>
-          <far>10</far>
-        </clip>
-      </camera>
-    </sensor>
-  </gazebo>
   <!-- The camera: 640 x 480 pictures, 15 a second, 80 degree view.
        Kept small so the graphics card keeps up with the lidar at the same time. -->
   <gazebo reference="camera_link">
@@ -239,16 +192,6 @@
     <parent link="base_link"/>
     <child link="imu_link"/>
   </joint>
-  <!-- Same pattern again: an IMU on imu_link. It measures turning speed and
-       acceleration (gravity included, so z reads about 9.8 at rest). -->
-  <gazebo reference="imu_link">
-    <sensor name="imu" type="imu">
-      <topic>imu/data</topic>
-      <gz_frame_id>imu_link</gz_frame_id>
-      <update_rate>100</update_rate>
-      <always_on>true</always_on>
-    </sensor>
-  </gazebo>
   <!-- The IMU: measures how the car speeds up and turns, 100 times a second.
        Standing still it still feels gravity, so z reads about 9.8 m/s^2. -->
   <gazebo reference="imu_link">
