@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/var/cache/apt/archives,sharing=locked \
         sudo git ros-dev-tools python3-opencv python3-pytest \
         ros-jazzy-ros-gz \
         ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox \
-        ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-joint-state-publisher \
+        ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-joint-state-publisher ros-jazzy-joint-state-publisher-gui \
         ros-jazzy-teleop-twist-keyboard ros-jazzy-cv-bridge ros-jazzy-tf2-tools \
         ros-jazzy-rosbridge-suite \
       && rm -rf /var/lib/apt/lists/* && exit 0; \
