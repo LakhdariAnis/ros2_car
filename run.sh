@@ -13,6 +13,19 @@ if [ -d /dev/dri ]; then
   for g in $(stat -c %g /dev/dri/* 2>/dev/null | sort -u); do gpu+=(--group-add "$g"); done
 fi
 
+# Stop with a clear message if Docker is not running, instead of a confusing error later.
+runtimes=$(docker info --format '{{range $k, $v := .Runtimes}}{{$k}} {{end}}') \
+  || { echo "Docker is not running. Start it with: sudo systemctl start docker" >&2; exit 1; }
+
+# Use the Nvidia card when it is switched on and Docker can hand it to the container.
+# The two PRIME settings make OpenGL draw on Nvidia instead of Intel.
+graphics=intel
+if nvidia-smi -L >/dev/null 2>&1 && [[ " $runtimes" == *" nvidia "* ]]; then
+  graphics=nvidia
+  gpu+=(--gpus all -e __NV_PRIME_RENDER_OFFLOAD=1 -e __GLX_VENDOR_LIBRARY_NAME=nvidia)
+fi
+echo "Graphics: $graphics" >&2
+
 # Host network is what ROS 2 and Gazebo need to talk across containers.
 # The two LOCALHOST settings keep them off your Wi-Fi.
 exec docker run --rm "${tty_flag[@]}" "${gpu[@]}" \
