@@ -4,3 +4,4 @@ log/
 sprint/
 .claude/commands/
 CLAUDE.md
+__pycache__/
