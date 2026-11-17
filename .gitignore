@@ -2,6 +2,6 @@ build/
 install/
 log/
 sprint/
-.claude/commands/
+.claude/
 CLAUDE.md
 __pycache__/
