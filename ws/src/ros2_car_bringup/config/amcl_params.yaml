@@ -16,6 +16,12 @@ amcl:
     scan_topic: scan
     # Differential drive = two driven wheels, turns on the spot.
     robot_model_type: nav2_amcl::DifferentialMotionModel
+    # Start with a first guess at the map origin, where Gazebo spawns the car
+    # (the map was recorded from there). Without it AMCL publishes nothing
+    # until you click "2D Pose Estimate", and Nav2's costmaps give up waiting.
+    # Clicking still works and overrides this guess.
+    set_initial_pose: true
+    initial_pose: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
 
     # --- Settings Anis tunes ---
 
