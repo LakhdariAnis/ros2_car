@@ -1,0 +1,93 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  # Nav2 panel: shows the state (idle, navigating) and has the Cancel button.
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+Visualization Manager:
+  Global Options:
+    # map = the drawing. It does not move; the car moves inside it.
+    Fixed Frame: map
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+    # The map: white = free floor, black = wall, grey = not seen yet.
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+    # Danger zones over the whole map. Purple/red = lethal, blue = the halo.
+    - Class: rviz_default_plugins/Map
+      Name: Global Costmap
+      Enabled: true
+      Color Scheme: costmap
+      Alpha: 0.3
+      Topic:
+        Value: /global_costmap/costmap
+        Durability Policy: Transient Local
+      Update Topic:
+        Value: /global_costmap/costmap_updates
+    # Same, but only the small window around the car, from the live lidar.
+    - Class: rviz_default_plugins/Map
+      Name: Local Costmap
+      Enabled: true
+      Color Scheme: costmap
+      Alpha: 0.3
+      Topic:
+        Value: /local_costmap/costmap
+        Durability Policy: Transient Local
+      Update Topic:
+        Value: /local_costmap/costmap_updates
+    # The route the planner drew (green line).
+    - Class: rviz_default_plugins/Path
+      Name: Plan
+      Enabled: true
+      Color: 0; 200; 0
+      Line Style: Lines
+      Topic:
+        Value: /plan
+    # The short drive the controller picked for the next seconds (blue).
+    - Class: rviz_default_plugins/Path
+      Name: Local Plan
+      Enabled: true
+      Color: 0; 100; 255
+      Line Style: Lines
+      Topic:
+        Value: /local_plan
+    # The guesses of AMCL: each arrow is one possible position and direction.
+    - Class: rviz_default_plugins/PoseArray
+      Name: Particle cloud
+      Enabled: true
+      Topic:
+        Value: /particle_cloud
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Topic:
+        Value: /scan
+      Size (m): 0.03
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    # Click this, then drag at the car's real spot to tell AMCL where it is.
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    # "Nav2 Goal": click where the car should go, drag for the direction.
+    - Class: nav2_rviz_plugins/GoalTool
+  Views:
+    Current:
+      # Look straight down, like a floor plan.
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 80
