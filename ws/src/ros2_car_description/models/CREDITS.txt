@@ -27,3 +27,11 @@ Toolbox: by OpenRobotics, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fu
 TrashBin: by Roselle Carmen, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/TrashBin, CC BY 4.0
 workbench: by jjchalupnik, Sketchfab, https://sketchfab.com/3d-models/9634d6a81a494925a909512c8048f446, CC BY 4.0
 pc_setup: by Yolala3d, Sketchfab, https://sketchfab.com/3d-models/d1d8282c9916438091f11aeb28787b66, CC BY 4.0; screen picture replaced with an Arch Linux desktop drawn for this project
+tool_chest: by kird3rf, Sketchfab, https://sketchfab.com/3d-models/7bdb028ee24e473c9c44f0aefdf1641e, CC BY 4.0
+welder: by kird3rf, Sketchfab, https://sketchfab.com/3d-models/d0035d16d7024132814128cba7643aab, CC BY 4.0
+wall_clock: by felipeprodev, Sketchfab, https://sketchfab.com/3d-models/2e964ac0242e4b1789adfd9549c653dc, CC BY 4.0
+garage_tools: by ponchoguy, Sketchfab, https://sketchfab.com/3d-models/73d86f7b3fbf4363ad2464794fa0f5f1, CC BY 4.0
+electric_drill: by 15716533192, Sketchfab, https://sketchfab.com/3d-models/3a39f00e440148efb8b8d08730758ab1, CC BY 4.0
+plastic_crate: by consul92, Sketchfab, https://sketchfab.com/3d-models/80030a7b36d740fa97480e9a469e9ac1, CC BY 4.0
+weed_plant: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
+joint: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0

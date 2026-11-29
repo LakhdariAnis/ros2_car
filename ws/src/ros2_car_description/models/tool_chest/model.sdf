@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Red rolling tool chest, 0.47 x 1.32 m, 1.00 m tall. The model origin is the
+     middle of its foot print on the floor. "Tool Chest" by kird3rf, CC BY 4.0. -->
+<sdf version="1.9">
+  <model name="tool_chest">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>0.0523 -0.0050 -0.0012 1.5708 0 0</pose>
+        <!-- glTF files are Y-up; roll 90 degrees stands them upright. -->
+        <geometry><mesh><uri>meshes/tool_chest.glb</uri><scale>0.27 0.27 0.27</scale></mesh></geometry>
+      </visual>
+      <!-- The lidar sees this simple box, not the detailed mesh. -->
+      <collision name="collision">
+        <pose>0 0 0.5001 0 0 0</pose>
+        <geometry><box><size>0.473 1.318 1.000</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>
