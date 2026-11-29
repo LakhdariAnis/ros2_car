@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <model name="Desk">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0 0 0 0</pose>
+
+        <visual name="visual">
+          <geometry>
+            <mesh><uri>model://Desk/meshes/desk.obj</uri></mesh>
+          </geometry>
+        </visual>
+
+        <collision name="collision"><pose>-0.0140045 0 0.275985 0 0 0</pose>
+          <geometry>
+            <box><size>0.491 0.844 0.552</size></box>
+          </geometry>
+        </collision>
+
+    </link>
+  </model>
+</sdf>

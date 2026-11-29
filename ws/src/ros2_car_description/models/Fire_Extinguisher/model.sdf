@@ -1,0 +1,22 @@
+
+<?xml version='1.0' ?>
+<sdf version='1.6'>
+  <model name='Fire Extinguisher'>
+    <static>true</static>
+    <link name='link'>
+      <collision name='collision'><pose>0 0 0.3 0 0 0</pose>
+        <geometry>
+          <box><size>0.200 0.200 0.600</size></box>
+        </geometry>
+      </collision>
+      <visual name='visual'>
+        <geometry>
+          <mesh>
+            <uri>meshes/extinguisher.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
+    

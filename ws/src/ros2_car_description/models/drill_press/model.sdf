@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Old drill press, 0.57 x 1.03 m, 1.70 m tall. The model origin is the
+     middle of its foot print on the floor. "Drill Press" by jake.martinez, CC BY 4.0. -->
+<sdf version="1.9">
+  <model name="drill_press">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>-1.4278 -0.6723 0.8052 1.5708 0 0</pose>
+        <!-- glTF files are Y-up; roll 90 degrees stands them upright. -->
+        <geometry><mesh><uri>meshes/drill_press.glb</uri><scale>0.105 0.105 0.105</scale></mesh></geometry>
+      </visual>
+      <!-- The lidar sees this simple box, not the detailed mesh. -->
+      <collision name="collision">
+        <pose>0 0 0.8486 0 0 0</pose>
+        <geometry><box><size>0.571 1.030 1.697</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

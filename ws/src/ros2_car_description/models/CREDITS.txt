@@ -1,0 +1,29 @@
+3D models used in the workshop world, with their authors and licences.
+CC BY 4.0 = free to use and change, with credit to the author: https://creativecommons.org/licenses/by/4.0/
+CC0 1.0 = public domain, no credit needed (given anyway).
+Every model here was rescaled or simplified for this project: static, box collision shapes.
+
+55gal_Drum: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/55gal_Drum, CC BY 4.0
+Bookshelf: by Nate Koenig, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Bookshelf, CC0 1.0
+cnc_mill: by ambivalentBear, Sketchfab, https://sketchfab.com/3d-models/318e0c1f28fb4ac49c90e0bce947f786, CC BY 4.0
+Coffee_Maker: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/chapulina/fuel/models/Coffee%20Maker, CC BY 4.0
+Desk: by Roselle Carmen, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Desk, CC BY 4.0
+drill_press: by jake.martinez, Sketchfab, https://sketchfab.com/3d-models/c89d0f20cb9e421c94606540df665d82, CC BY 4.0
+Euro_pallet_w_stacked_boxes: by Juan Francisco Rascón Crespo, Gazebo Fuel, https://app.gazebosim.org/jfrascon/fuel/models/Euro_pallet_w_stacked_boxes, CC BY 4.0
+Fire_Extinguisher: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Fire%20Extinguisher, CC BY 4.0
+laser_cutter: by Mhanif81, Sketchfab, https://sketchfab.com/3d-models/ca28b8168acb4716993c021965088a93, CC BY 4.0
+MetalCabinet: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/MetalCabinet, CC BY 4.0
+monstera: by ChubbyPanda, Sketchfab, https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629, CC BY 4.0
+OfficeChairBlack: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/OfficeChairBlack, CC BY 4.0
+Packing_Station: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Packing_Station, CC BY 4.0
+Pallet_Jack: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Pallet_Jack, CC BY 4.0
+Pallet_Rack_Section: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Pallet_Rack_Section, CC BY 4.0
+Pallet_Standard: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Pallet_Standard, CC BY 4.0
+printer_3d: by bossdeff, Sketchfab, https://sketchfab.com/3d-models/3150a227e54a419e956daba61610e904, CC BY 4.0
+Sofa: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Sofa, CC BY 4.0
+StorageRack: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/StorageRack, CC BY 4.0
+Table: by Nate Koenig, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Table, CC0 1.0
+Toolbox: by OpenRobotics, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Toolbox, CC0 1.0
+TrashBin: by Roselle Carmen, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/TrashBin, CC BY 4.0
+workbench: by jjchalupnik, Sketchfab, https://sketchfab.com/3d-models/9634d6a81a494925a909512c8048f446, CC BY 4.0
+pc_setup: by Yolala3d, Sketchfab, https://sketchfab.com/3d-models/d1d8282c9916438091f11aeb28787b66, CC BY 4.0; screen picture replaced with an Arch Linux desktop drawn for this project
