@@ -161,18 +161,19 @@
     <include><uri>model://55gal_Drum</uri><name>drum_3</name><pose>6.95 -2.9 0 0 0 0</pose></include>
     <include><uri>model://Pallet_Jack</uri><name>pallet_jack</name><pose>3.9 -0.8 0 0 0 0.4</pose></include>
 
-    <!-- Office: standing desk with monitor and chair, coffee corner, bookshelves, sofa, plant. -->
-    <include><uri>model://Table</uri><name>desk</name><pose>7.4 4 0 0 0 1.571</pose></include>
-    <!-- pc_setup: z is 0.23 m below the table top because its cables hang below the desktop. -->
-    <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>7.4 4 0.785 0 0 3.1416</pose></include>
-    <include><uri>model://OfficeChairBlack</uri><name>office_chair</name><pose>6.75 5.0 0 0 0 -0.9</pose></include>
-    <include><uri>model://Desk</uri><name>coffee_table</name><pose>7.6 1 0 0 0 0</pose></include>
-    <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>7.6 1 0.55 0 0 3.142</pose></include>
-    <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>5 5.75 0 0 0 0</pose></include>
-    <include><uri>model://Bookshelf</uri><name>bookshelf_2</name><pose>6 5.75 0 0 0 0</pose></include>
-    <include><uri>model://Sofa</uri><name>sofa</name><pose>5 0.65 0 0 0 0</pose></include>
+    <!-- Office: L desk with the PC in the north-east corner, TV on the west wall facing the sofa on the east wall, coffee corner and bookshelf on the south wall, plants in the corners. -->
+    <include><uri>model://tv_stand</uri><name>tv_stand</name><pose>3.35 1.15 0 0 0 1.5708</pose></include>
+    <include><uri>model://tv</uri><name>tv</name><pose>3.3 1.15 0.78 0 0 1.5708</pose></include>
+    <include><uri>model://office_desk</uri><name>desk</name><pose>6.63 5.26 0 0 0 0</pose></include>
+    <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>6.1 5.55 0.75 0 0 -1.5708</pose></include>
+    <include><uri>model://garden_chair</uri><name>office_chair</name><pose>5.0 4.6 0 0 0 -0.6</pose></include>
+    <include><uri>model://Desk</uri><name>coffee_table</name><pose>5.9 0.3 0 0 0 1.5708</pose></include>
+    <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>5.9 0.3 0.55 0 0 1.5708</pose></include>
+    <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>4.65 5.75 0 0 0 0</pose></include>
+    <include><uri>model://Bookshelf</uri><name>bookshelf_2</name><pose>4.6 0.25 0 0 0 3.1416</pose></include>
+    <include><uri>model://Sofa</uri><name>sofa</name><pose>7.45 2.0 0 0 0 3.1416</pose></include>
     <include><uri>model://monstera</uri><name>plant</name><pose>3.6 5.5 0 0 0 0</pose></include>
-    <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>6.7 5.7 0 0 0 0</pose></include>
+    <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>3.35 4.3 0 0 0 0</pose></include>
     <include><uri>model://Fire_Extinguisher</uri><name>fire_extinguisher</name><pose>2.75 1.7 0 0 0 0</pose></include>
 
     <!-- Stations (part 4): taped stop box on the floor where the car stops, sign on the wall.
@@ -233,7 +234,7 @@
     </model>
     <model name="station_desk">
       <static>true</static>
-      <pose>6.1 4 0.002 0 0 0.0000</pose>
+      <pose>6.1 4.0 0.002 0 0 1.5708</pose>
       <link name="link">
         <visual name="floor_box">
           <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
@@ -246,7 +247,7 @@
     </model>
     <model name="sign_desk">
       <static>true</static>
-      <pose>7.98 4 2 0 0 3.1416</pose>
+      <pose>6.1 5.98 2.2 0 0 -1.5708</pose>
       <link name="link">
         <visual name="sign">
           <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
@@ -328,7 +329,7 @@
     </model>
     <model name="marker_spot_4">
       <static>true</static>
-      <pose>7.995 2.4 0.265 0 0 3.1416</pose>
+      <pose>7.995 3.7 0.265 0 0 3.1416</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
@@ -378,8 +379,8 @@
     <include><uri>model://electric_drill</uri><name>electric_drill</name><pose>-2.4 0.7 0.915 0 0 1.2</pose></include>
 
     <!-- Office extras Anis asked for: a plant in the corner and a joint half hidden on the desk. -->
-    <include><uri>model://weed_plant</uri><name>office_plant</name><pose>7.45 5.45 0 0 0 0.5</pose></include>
-    <include><uri>model://joint</uri><name>joint</name><pose>7.62 3.8 1.09 0 1.5708 0.3</pose></include>
+    <include><uri>model://weed_plant</uri><name>office_plant</name><pose>7.45 0.55 0 0 0 0.5</pose></include>
+    <include><uri>model://joint</uri><name>joint</name><pose>6.75 5.75 0.78 0 1.5708 0.3</pose></include>
 
     <!-- Surfaces (part 8): Poly Haven CC0 textures, repeated every 2 m. Worn concrete floor,
          white-painted brick on the workshop side, painted plaster in the office. -->
@@ -419,20 +420,6 @@
           <material><diffuse>1 1 1 1</diffuse><pbr><metal>
             <albedo_map>model://stations/materials/textures/carpet.png</albedo_map>
             <roughness>1</roughness><metalness>0</metalness></metal></pbr></material></visual>
-      </link>
-    </model>
-    <!-- Yellow robot lane, 1.2 m wide: from the printers along the hall, through the door to
-         the desk, and a branch down to the dock. The obstacle spot (2.2, -1.4) is inside it. -->
-    <model name="lane_lines">
-      <static>true</static>
-      <link name="link">
-        <visual name="l0"><pose>-0.05 3.6 0.001 0 0 0</pose><geometry><box><size>11.16 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
-        <visual name="l1"><pose>-2.1 2.4 0.001 0 0 0</pose><geometry><box><size>7.06 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
-        <visual name="l2"><pose>1.4 -0.9 0.001 0 0 0</pose><geometry><box><size>0.06 6.66 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
-        <visual name="l3"><pose>3.15 -4.2 0.001 0 0 0</pose><geometry><box><size>3.56 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
-        <visual name="l4"><pose>4.05 2.4 0.001 0 0 0</pose><geometry><box><size>2.96 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
-        <visual name="l5"><pose>2.6 -0.3 0.001 0 0 0</pose><geometry><box><size>0.06 5.46 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
-        <visual name="l6"><pose>3.75 -3 0.001 0 0 0</pose><geometry><box><size>2.36 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
       </link>
     </model>
     <!-- Ceiling: a plane that faces down. Planes are one-sided, so it hides from a camera
