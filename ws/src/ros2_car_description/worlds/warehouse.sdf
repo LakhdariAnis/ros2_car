@@ -129,7 +129,7 @@
     <include><uri>model://Table</uri><name>desk</name><pose>7.4 4 0 0 0 1.571</pose></include>
     <!-- pc_setup: z is 0.23 m below the table top because its cables hang below the desktop. -->
     <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>7.4 4 0.785 0 0 3.1416</pose></include>
-    <include><uri>model://OfficeChairBlack</uri><name>office_chair</name><pose>6.5 4 0 0 0 0</pose></include>
+    <include><uri>model://OfficeChairBlack</uri><name>office_chair</name><pose>6.75 5.0 0 0 0 -0.9</pose></include>
     <include><uri>model://Desk</uri><name>coffee_table</name><pose>7.6 1 0 0 0 0</pose></include>
     <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>7.6 1 0.55 0 0 3.142</pose></include>
     <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>5 5.75 0 0 0 0</pose></include>
@@ -139,5 +139,115 @@
     <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>7 5.65 0 0 0 0</pose></include>
     <include><uri>model://Fire_Extinguisher</uri><name>fire_extinguisher</name><pose>2.75 1.7 0 0 0 0</pose></include>
 
+    <!-- Stations (part 4): taped stop box on the floor where the car stops, sign on the wall.
+         Flat boxes and wall signs stay out of the lidar slice, so the map does not change. -->
+    <model name="station_printers">
+      <static>true</static>
+      <pose>-6.3 1.5 0.002 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/printers_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_printers">
+      <static>true</static>
+      <pose>-7.98 1.5 2 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/printers_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="station_bench">
+      <static>true</static>
+      <pose>-2 4.4 0.002 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/bench_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_bench">
+      <static>true</static>
+      <pose>-2 5.98 2.3 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/bench_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="station_desk">
+      <static>true</static>
+      <pose>6.1 4 0.002 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/desk_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_desk">
+      <static>true</static>
+      <pose>7.98 4 2 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/desk_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="station_dock">
+      <static>true</static>
+      <pose>5.5 -3.6 0.002 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/dock_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_dock">
+      <static>true</static>
+      <pose>5.5 -0.09 2 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/dock_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
   </world>
 </sdf>
