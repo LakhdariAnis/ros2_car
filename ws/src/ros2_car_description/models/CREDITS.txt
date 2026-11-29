@@ -32,8 +32,8 @@ wall_clock: by felipeprodev, Sketchfab, https://sketchfab.com/3d-models/2e964ac0
 garage_tools: by ponchoguy, Sketchfab, https://sketchfab.com/3d-models/73d86f7b3fbf4363ad2464794fa0f5f1, CC BY 4.0
 electric_drill: by 15716533192, Sketchfab, https://sketchfab.com/3d-models/3a39f00e440148efb8b8d08730758ab1, CC BY 4.0
 plastic_crate: by consul92, Sketchfab, https://sketchfab.com/3d-models/80030a7b36d740fa97480e9a469e9ac1, CC BY 4.0
-weed_plant: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
-joint: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0
+egg_potted_leaf: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
+egg_paper_roll: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0
 surfaces: textures from Poly Haven (CC0 1.0): concrete_floor_worn_001, whitewashed_brick, painted_plaster_wall, https://polyhaven.com/textures
 tv: by dark-minaz, Sketchfab, https://sketchfab.com/3d-models/ad875d901adb45309134dd3ee077e0c6, CC BY 4.0; display base removed, screen switched off
 tv_stand: by maxsbond.work, Sketchfab, https://sketchfab.com/3d-models/1fd5aaf7ede3441986d193403aa36893, CC BY 4.0
