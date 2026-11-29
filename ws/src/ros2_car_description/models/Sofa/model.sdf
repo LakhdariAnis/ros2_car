@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <model name="Sofa">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0 0 0 1.57079632679</pose>
+
+        <visual name="visual">
+          <geometry>
+            <mesh><uri>model://Sofa/meshes/Sofa.obj</uri></mesh>
+          </geometry>
+        </visual>
+
+        <collision name="collision"><pose>0 -0.021071 0.471247 0 0 0</pose>
+          <geometry>
+            <box><size>1.800 1.044 0.943</size></box>
+          </geometry>
+        </collision>
+
+    </link>
+  </model>
+</sdf>

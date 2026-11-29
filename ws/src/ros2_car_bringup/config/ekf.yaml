@@ -1,0 +1,32 @@
+# Settings for the EKF ("extended Kalman filter") from robot_localization.
+# It blends two sensors into one best guess of where the car is:
+#   wheels (/odom)    -> how fast the car rolls forward. Good at distance,
+#                        bad at turns: 4 wheels slide sideways when they turn.
+#   IMU (/imu/data)   -> how fast the car turns (the gyroscope). Good at
+#                        turns, no matter how much the wheels slide.
+# It trusts each sensor for what it is good at, adds it up over time and
+# publishes the result on /odometry/filtered and as odom -> base_link on /tf.
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    # How often (Hz) the best guess is published.
+    frequency: 30.0
+    # The car drives on a flat floor: ignore height, roll and pitch.
+    two_d_mode: true
+    publish_tf: true
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # Which values to take from each sensor, 15 switches in this order:
+    #   x, y, z,  roll, pitch, yaw,  vx, vy, vz,  vroll, vpitch, vyaw,  ax, ay, az
+    # Wheels: forward speed vx, and vy (always 0: the car cannot roll sideways).
+    odom0: /odom
+    odom0_config: [false, false, false,  false, false, false,
+                   true,  true,  false,  false, false, false,
+                   false, false, false]
+    # IMU: turning speed vyaw only.
+    imu0: /imu/data
+    imu0_config: [false, false, false,  false, false, false,
+                  false, false, false,  false, false, true,
+                  false, false, false]

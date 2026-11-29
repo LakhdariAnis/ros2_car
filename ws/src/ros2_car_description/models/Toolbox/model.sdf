@@ -1,0 +1,22 @@
+
+<?xml version='1.0' ?>
+<sdf version='1.6'>
+  <model name='Toolbox'>
+    <static>true</static>
+    <link name='link'>
+      <collision name='collision'><pose>0 0 0.15 0 0 0</pose>
+        <geometry>
+          <box><size>0.500 0.250 0.300</size></box>
+        </geometry>
+      </collision>
+      <visual name='visual'>
+        <geometry>
+          <mesh>
+            <uri>model://Toolbox/meshes/Toolbox.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
+    

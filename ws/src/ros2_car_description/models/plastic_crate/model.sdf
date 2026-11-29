@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Blue plastic crate, 0.40 x 0.55 m, 0.24 m tall. The model origin is the
+     middle of its foot print on the floor. "Plastic Box" by consul92, CC BY 4.0. -->
+<sdf version="1.9">
+  <model name="plastic_crate">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>-0.0000 -0.0000 0.0008 1.5708 0 0</pose>
+        <!-- glTF files are Y-up; roll 90 degrees stands them upright. -->
+        <geometry><mesh><uri>meshes/plastic_box.glb</uri><scale>0.02 0.02 0.02</scale></mesh></geometry>
+      </visual>
+      <!-- The lidar sees this simple box, not the detailed mesh. -->
+      <collision name="collision">
+        <pose>0 0 0.1191 0 0 0</pose>
+        <geometry><box><size>0.396 0.554 0.238</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

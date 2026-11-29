@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Desktop laser cutter, 0.52 x 0.86 m, 0.31 m tall. The model origin is the
+     middle of its foot print on the floor. "VLS-2.30" by Mhanif81, CC BY 4.0. -->
+<sdf version="1.9">
+  <model name="laser_cutter">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>-0.2428 0.0951 0.0197 1.5708 0 0</pose>
+        <!-- glTF files are Y-up; roll 90 degrees stands them upright. -->
+        <geometry><mesh><uri>meshes/vls-2.30.glb</uri><scale>0.02 0.02 0.02</scale></mesh></geometry>
+      </visual>
+      <!-- The lidar sees this simple box, not the detailed mesh. -->
+      <collision name="collision">
+        <pose>0 0 0.1553 0 0 0</pose>
+        <geometry><box><size>0.519 0.859 0.311</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

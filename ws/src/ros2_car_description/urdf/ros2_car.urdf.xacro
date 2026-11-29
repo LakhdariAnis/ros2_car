@@ -1,57 +1,118 @@
 <?xml version="1.0"?>
 <!--
-  The simulated car. Sizes follow the old real car: a small 4-wheel chassis
-  with TT motors (about 25 x 15 cm, 65 mm wheels).
+  The simulated car. Its 3D look, sizes, mass and wheel layout come from
+  Clearpath's open Jackal model (jackal_description and clearpath_common,
+  BSD licence, see meshes/LICENSE.*). The Jackal is a real 4-wheel research
+  robot: 508 x 430 x 250 mm, about 17 kg. This is a simulation built with
+  their model; we do not have a Jackal. Like the old real car it drives
+  "tank-style": 4 fixed wheels, no steering.
 
   A "link" is one rigid piece (the body, one wheel). A "joint" says how two
   links connect and whether they can move. Every link is also a "frame": a
   point with its own x, y, z axes that other parts are measured from.
-  x points forward, y left, z up.
+  x points forward, y left, z up. base_link sits at the bottom of the body,
+  6.55 cm above the floor (the same place as in Clearpath's model).
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ros2_car">
 
-  <!-- One place for every size, in metres. -->
-  <xacro:property name="body_length" value="0.25"/>
-  <xacro:property name="body_width" value="0.15"/>
-  <xacro:property name="body_height" value="0.06"/>
-  <xacro:property name="wheel_radius" value="0.0325"/>
-  <xacro:property name="wheel_width" value="0.026"/>
-  <xacro:property name="wheel_x" value="0.08"/>
-  <xacro:property name="wheel_y" value="${body_width / 2 + wheel_width / 2}"/>
+  <!-- One place for every size, in metres and kg (Clearpath's numbers). -->
+  <xacro:property name="body_length" value="0.42"/>
+  <xacro:property name="body_width" value="0.31"/>
+  <xacro:property name="body_height" value="0.184"/>
+  <xacro:property name="ground_clearance" value="0.0655"/>
+  <xacro:property name="wheel_radius" value="0.098"/>
+  <xacro:property name="wheel_width" value="0.04"/>
+  <xacro:property name="wheel_mass" value="0.477"/>
+  <xacro:property name="wheel_mu_side" value="0.3"/>
+  <xacro:property name="wheel_mu_roll" value="1.0"/>
+  <!-- Front and rear axles are 0.262 m apart, left and right wheels 0.376 m. -->
+  <xacro:property name="wheel_x" value="0.131"/>
+  <xacro:property name="wheel_y" value="0.1878"/>
+  <xacro:property name="wheel_z" value="${wheel_radius - ground_clearance}"/>
+  <xacro:property name="meshes" value="package://ros2_car_description/meshes"/>
+  <!-- The wheel separation the drive uses for its maths. Bigger than the real
+       0.376 m because 4 wheels scrub sideways in a turn, so the car turns less
+       than two thin wheels would. Measured: command a full turn, compare the
+       wheel count with Gazebo's true pose (turn_check.py), scale until equal. -->
+  <xacro:property name="drive_separation" value="0.417"/>
   <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning. -->
-  <xacro:property name="max_linear" value="0.5"/>
-  <xacro:property name="max_angular" value="3.0"/>
+  <xacro:property name="max_linear" value="1.0"/>
+  <xacro:property name="max_angular" value="2.0"/>
 
-  <material name="blue"><color rgba="0.2 0.4 0.8 1"/></material>
-  <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
-  <material name="grey"><color rgba="0.6 0.6 0.6 1"/></material>
+  <material name="dark_grey"><color rgba="0.2 0.2 0.2 1"/></material>
+  <material name="yellow"><color rgba="0.9 0.72 0.05 1"/></material>
+  <material name="black"><color rgba="0.08 0.08 0.08 1"/></material>
+
+  <!--
+    How a part looks in Gazebo: its colour, plus "PBR" (physically based
+    rendering) settings that say how light bounces off it, like in a photo.
+    metalness: 0 = plastic or rubber, 1 = bare metal.
+    roughness: 0 = mirror shiny, 1 = completely matte.
+    RViz ignores this and shows the plain colour.
+  -->
+  <xacro:macro name="looks" params="link rgb metalness roughness">
+    <gazebo reference="${link}">
+      <visual>
+        <material>
+          <ambient>${rgb} 1</ambient>
+          <diffuse>${rgb} 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+          <pbr><metal><metalness>${metalness}</metalness><roughness>${roughness}</roughness></metal></pbr>
+        </material>
+      </visual>
+    </gazebo>
+  </xacro:macro>
 
   <!-- Body. base_link is the root frame: everything else hangs from it. -->
   <link name="base_link">
+    <!-- The 3D shape: Clearpath's body. -->
     <visual>
-      <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
-      <material name="blue"/>
+      <origin xyz="0 0 ${-ground_clearance}" rpy="${pi / 2} 0 ${pi / 2}"/>
+      <geometry><mesh filename="${meshes}/jackal-base.stl"/></geometry>
+      <material name="dark_grey"/>
     </visual>
-    <!-- Collision: the shape the physics engine bumps into. Inertial: mass and
-         how hard it is to spin. Gazebo needs both, RViz ignores them. -->
+    <!-- Collision: the shape the physics engine bumps into, a plain box.
+         Inertial: mass and how hard it is to spin, measured by Clearpath.
+         Gazebo needs both, RViz ignores them. -->
     <collision>
+      <origin xyz="0 0 ${body_height / 2}"/>
       <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
     </collision>
     <inertial>
-      <mass value="0.8"/>
-      <inertia ixx="${0.8 / 12 * (body_width**2 + body_height**2)}" ixy="0" ixz="0"
-               iyy="${0.8 / 12 * (body_length**2 + body_height**2)}" iyz="0"
-               izz="${0.8 / 12 * (body_length**2 + body_width**2)}"/>
+      <origin xyz="0.012 0.002 0.067"/>
+      <mass value="16.523"/>
+      <inertia ixx="0.3136" ixy="-0.0008" ixz="0.0164" iyy="0.3922" iyz="-0.0009" izz="0.4485"/>
     </inertial>
   </link>
+  <!-- Painted plastic body, glossy yellow fenders. -->
+  <xacro:looks link="base_link" rgb="0.2 0.2 0.21" metalness="0.0" roughness="0.5"/>
+
+  <!-- Clearpath's two yellow fenders: the front one, and the same piece
+       turned around for the back. Own link so they get their own paint. -->
+  <link name="fenders">
+    <visual>
+      <geometry><mesh filename="${meshes}/jackal-fender.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <visual>
+      <origin rpy="0 0 ${pi}"/>
+      <geometry><mesh filename="${meshes}/jackal-fender.stl"/></geometry>
+      <material name="yellow"/>
+    </visual>
+  </link>
+  <joint name="fenders_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="fenders"/>
+  </joint>
+  <xacro:looks link="fenders" rgb="0.9 0.72 0.05" metalness="0.0" roughness="0.25"/>
 
   <!-- One wheel. Called 4 times below instead of copy-pasting. -->
   <xacro:macro name="wheel" params="name x y">
     <link name="${name}_wheel">
+      <!-- A cylinder stands on z. Roll it 90 degrees so its axle points along y. -->
       <visual>
-        <!-- A cylinder stands on z. Roll it 90 degrees so its axle points along y. -->
         <origin rpy="${pi / 2} 0 0"/>
-        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        <geometry><mesh filename="${meshes}/jackal-wheel.stl"/></geometry>
         <material name="black"/>
       </visual>
       <collision>
@@ -59,20 +120,28 @@
         <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
       </collision>
       <inertial>
-        <origin rpy="${pi / 2} 0 0"/>
-        <mass value="0.05"/>
-        <inertia ixx="${0.05 / 12 * (3 * wheel_radius**2 + wheel_width**2)}" ixy="0" ixz="0"
-                 iyy="${0.05 / 12 * (3 * wheel_radius**2 + wheel_width**2)}" iyz="0"
-                 izz="${0.05 * wheel_radius**2 / 2}"/>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="0.0013" ixy="0" ixz="0" iyy="0.0024" iyz="0" izz="0.0013"/>
       </inertial>
     </link>
     <!-- "continuous" means it can spin without limit, like a real wheel. -->
     <joint name="${name}_wheel_joint" type="continuous">
       <parent link="base_link"/>
       <child link="${name}_wheel"/>
-      <origin xyz="${x} ${y} ${-body_height / 2}"/>
+      <origin xyz="${x} ${y} ${wheel_z}"/>
       <axis xyz="0 1 0"/>
     </joint>
+    <xacro:looks link="${name}_wheel" rgb="0.06 0.06 0.06" metalness="0.0" roughness="0.95"/>
+    <!-- Grip. fdir1 points along the axle (the collision cylinder's own z),
+         so mu1 is the sideways grip and mu2 the rolling grip. Low sideways
+         grip lets the wheels slide in a tank turn instead of fighting it.
+         Measured with turn_check.py: sideways 1.0, 0.5 and 0.3 all turn
+         without hopping; 0.3 drew the cleanest square. -->
+    <gazebo reference="${name}_wheel">
+      <mu1>${wheel_mu_side}</mu1>
+      <mu2>${wheel_mu_roll}</mu2>
+      <fdir1>0 0 1</fdir1>
+    </gazebo>
   </xacro:macro>
 
   <xacro:wheel name="front_left" x="${wheel_x}" y="${wheel_y}"/>
@@ -86,8 +155,10 @@
     running the left wheels and the right wheels at different speeds, like
     the old real car did. It listens for a Twist (speed forward + speed of
     turning) on /cmd_vel, spins the 4 wheels, and reports where it thinks
-    the car is on /odom and /tf ("odometry" = position counted from how much
-    the wheels have turned).
+    the car is on /odom ("odometry" = position counted from how much the
+    wheels have turned). The EKF (config/ekf.yaml) blends that with the IMU
+    and publishes odom -> base_link; the wheel-only transform below goes to a
+    topic nobody bridges.
   -->
   <gazebo>
     <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
@@ -97,34 +168,64 @@
       <right_joint>rear_right_wheel_joint</right_joint>
       <!-- Distance between the left and right wheels; needed to turn a
            "turn this fast" command into wheel speeds. -->
-      <wheel_separation>${2 * wheel_y}</wheel_separation>
+      <wheel_separation>${drive_separation}</wheel_separation>
       <wheel_radius>${wheel_radius}</wheel_radius>
       <max_linear_velocity>${max_linear}</max_linear_velocity>
       <min_linear_velocity>${-max_linear}</min_linear_velocity>
       <max_angular_velocity>${max_angular}</max_angular_velocity>
       <min_angular_velocity>${-max_angular}</min_angular_velocity>
+      <!-- Speed-up limits (m/s^2, rad/s^2), so a key press does not jerk the car. -->
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <max_angular_acceleration>3.0</max_angular_acceleration>
+      <min_angular_acceleration>-3.0</min_angular_acceleration>
       <topic>/cmd_vel</topic>
       <odom_topic>/odom</odom_topic>
-      <tf_topic>/tf</tf_topic>
+      <tf_topic>/wheel_odom/tf</tf_topic>
       <frame_id>odom</frame_id>
       <child_frame_id>base_link</child_frame_id>
       <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+    <!-- The true pose, read straight from the simulation, on /ground_truth.
+         turn_check.py compares the odometry with it. -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/ground_truth</odom_topic>
+      <tf_topic>/ground_truth/tf</tf_topic>
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>
+    <!-- How far each wheel has turned, on /joint_states, so RViz can draw
+         the wheels in the right place. -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
     </plugin>
   </gazebo>
 
   <!-- Sensor mounts. "fixed" joints never move: the sensors are bolted on. -->
 
-  <!-- Lidar on the roof. NEW compared with the real car, which had no lidar. -->
-  <link name="lidar_link">
+  <!-- Lidar: Clearpath's Hokuyo UST-10 shape on the front mount point
+       (12 cm ahead of the middle, on the top). lidar_link is the height of
+       the laser, 4.74 cm above the bracket. NEW compared with the real car,
+       which had no lidar. -->
+  <link name="lidar_mount">
     <visual>
-      <geometry><cylinder radius="0.03" length="0.03"/></geometry>
-      <material name="grey"/>
+      <geometry><mesh filename="${meshes}/hokuyo_ust10.stl"/></geometry>
+      <material name="dark_grey"/>
     </visual>
   </link>
-  <joint name="lidar_joint" type="fixed">
+  <joint name="lidar_mount_joint" type="fixed">
     <parent link="base_link"/>
+    <child link="lidar_mount"/>
+    <origin xyz="0.12 0 ${body_height}"/>
+  </joint>
+  <xacro:looks link="lidar_mount" rgb="0.15 0.15 0.16" metalness="0.4" roughness="0.4"/>
+  <link name="lidar_link"/>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="lidar_mount"/>
     <child link="lidar_link"/>
-    <origin xyz="0 0 ${body_height / 2 + 0.015}"/>
+    <origin xyz="0 0 0.0474"/>
   </joint>
   <!--
     The lidar itself. It spins a laser beam once around and measures how far
@@ -157,18 +258,21 @@
     </sensor>
   </gazebo>
 
-  <!-- Camera at the front edge, looking forward. -->
+  <!-- Camera: Clearpath's FLIR Blackfly shape, on the top at the front,
+       looking forward. It stays below the lidar beam. camera_link is the lens. -->
   <link name="camera_link">
     <visual>
-      <geometry><box size="0.02 0.04 0.02"/></geometry>
-      <material name="grey"/>
+      <origin xyz="-0.027 0 0"/>
+      <geometry><mesh filename="${meshes}/flir_blackfly.stl"/></geometry>
+      <material name="black"/>
     </visual>
   </link>
   <joint name="camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="camera_link"/>
-    <origin xyz="${body_length / 2 + 0.01} 0 0.01"/>
+    <origin xyz="0.227 0 ${body_height + 0.015}"/>
   </joint>
+  <xacro:looks link="camera_link" rgb="0.08 0.08 0.08" metalness="0.3" roughness="0.35"/>
   <!-- The camera: 640 x 480 pictures, 15 a second, 80 degree view.
        Kept small so the graphics card keeps up with the lidar at the same time. -->
   <gazebo reference="camera_link">
@@ -186,7 +290,7 @@
     </sensor>
   </gazebo>
 
-  <!-- IMU at the centre of the body. -->
+  <!-- IMU inside the body, on base_link. -->
   <link name="imu_link"/>
   <joint name="imu_joint" type="fixed">
     <parent link="base_link"/>

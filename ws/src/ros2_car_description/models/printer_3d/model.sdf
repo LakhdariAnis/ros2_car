@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- 3D printer with filament spools, 0.53 x 0.37 m, 0.53 m tall. The model origin is the
+     middle of its foot print on the floor. "3D Printer" by bossdeff, CC BY 4.0. -->
+<sdf version="1.9">
+  <model name="printer_3d">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>0.0694 -0.0260 0.0001 1.5708 0 0</pose>
+        <!-- glTF files are Y-up; roll 90 degrees stands them upright. -->
+        <geometry><mesh><uri>meshes/3d_printer.glb</uri><scale>0.75 0.75 0.75</scale></mesh></geometry>
+      </visual>
+      <!-- The lidar sees this simple box, not the detailed mesh. -->
+      <collision name="collision">
+        <pose>0 0 0.2630 0 0 0</pose>
+        <geometry><box><size>0.528 0.374 0.526</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

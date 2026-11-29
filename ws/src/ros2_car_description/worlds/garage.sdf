@@ -1,0 +1,555 @@
+<?xml version="1.0"?>
+<!--
+  "garage": the maker's workshop Anis designed for the SLAM talk (step 202b).
+  16 m (x) by 12 m (y), from x = -8 to 8 and y = -6 to 6. Two rooms:
+    - the workshop, x = -8 to 3 (with the delivery corner, x = 3 to 8, y < 0)
+    - the office, x = 3 to 8 and y = 0 to 6, through a 1.4 m door at y = 3
+  The facts later steps need (start, stations, marker spots, ...) are in garage.yaml.
+  The lidar sees only things 0.30 m or higher, so every wall is much taller.
+  Gazebo reads units in metres. A "model" is one object, a "link" its solid part.
+-->
+<sdf version="1.9">
+  <world name="garage">
+
+    <!-- Plugins ("systems") give the world its abilities. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- Sensors: draws what the lidar and camera see (it needs the graphics card).
+         Imu: computes the IMU readings. Without these two the sensors stay silent. -->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.6 0.75 0.9 1</background>
+      <shadows>true</shadows>
+      <sky/>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.3 0.2 -1</direction>
+      <diffuse>0.6 0.6 0.6 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+    </light>
+
+    <!-- Floor: grey epoxy (satin, not shiny), top at z = 0. -->
+    <model name="floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>16.4 12.4 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>16.4 12.4 0.1</size></box></geometry>
+          <material><ambient>0.5 0.53 0.56 1</ambient><diffuse>0.5 0.53 0.56 1</diffuse><specular>0.25 0.25 0.25 1</specular>
+            <pbr><metal><roughness>0.45</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Outer walls: 0.2 m thick, 3.5 m high (pose z = 1.75 is half the height). -->
+    <model name="outer_walls">
+      <static>true</static>
+      <link name="link">
+        <collision name="north"><pose>0 6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry></collision>
+        <visual name="north_visual"><pose>0 6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+        <collision name="south"><pose>0 -6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry></collision>
+        <visual name="south_visual"><pose>0 -6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+        <collision name="east"><pose>8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry></collision>
+        <visual name="east_visual"><pose>8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+        <collision name="west"><pose>-8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry></collision>
+        <visual name="west_visual"><pose>-8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Office walls, 0.15 m thick. West wall at x = 3 has the 1.4 m door
+         from y = 2.3 to 3.7, so it is two pieces. -->
+    <model name="office_walls">
+      <static>true</static>
+      <link name="link">
+        <collision name="west_low"><pose>3 1.15 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry></collision>
+        <visual name="west_low_visual"><pose>3 1.15 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+        <collision name="west_high"><pose>3 4.85 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry></collision>
+        <visual name="west_high_visual"><pose>3 4.85 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+        <collision name="south"><pose>5.5 0 1.75 0 0 0</pose><geometry><box><size>5.15 0.15 3.5</size></box></geometry></collision>
+        <visual name="south_visual"><pose>5.5 0 1.75 0 0 0</pose><geometry><box><size>5.15 0.15 3.5</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Downloaded models live in models/ (licences in models/CREDITS.txt).
+         include = put a copy of that model here, at this pose (x y z roll pitch yaw). -->
+
+    <!-- Workshop, north wall: CNC mill, drill press, workbench with tool wall, metal cabinet. -->
+    <include><uri>model://cnc_mill</uri><name>cnc_mill</name><pose>-6.7 5.35 0 0 0 0</pose></include>
+    <include><uri>model://drill_press</uri><name>drill_press</name><pose>-4.9 5.4 0 0 0 0</pose></include>
+    <include><uri>model://workbench</uri><name>workbench</name><pose>-2 5.55 0 0 0 0</pose></include>
+    <include><uri>model://MetalCabinet</uri><name>metal_cabinet</name><pose>0.6 5.7 0 0 0 0</pose></include>
+
+    <!-- Workshop, west wall: two identical 3D-printer tables (1.0 m high), two printers each. -->
+    <include><uri>model://Table</uri><name>printer_table_1</name><pose>-7.5 1.5 0 0 0 1.571</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_1a</name><pose>-7.5 1.15 1.015 0 0 0</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_1b</name><pose>-7.5 1.85 1.015 0 0 0</pose></include>
+    <include><uri>model://Table</uri><name>printer_table_2</name><pose>-7.5 -3 0 0 0 1.571</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_2a</name><pose>-7.5 -3.35 1.015 0 0 0</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_2b</name><pose>-7.5 -2.65 1.015 0 0 0</pose></include>
+
+    <!-- Look-alike area (part 6): the two printer tables sit in identical bays, 2.2 m wide,
+         walled by 1.5 m partitions. To the lidar both bays look the same (scenario 4). -->
+    <model name="printer_bay_1">
+      <static>true</static>
+      <pose>-7.3 1.5 0 0 0 0</pose>
+      <link name="link">
+        <collision name="left"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="left_panel"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="left_rail"><pose>0 1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+        <collision name="right"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="right_panel"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="right_rail"><pose>0 -1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="printer_bay_2">
+      <static>true</static>
+      <pose>-7.3 -3 0 0 0 0</pose>
+      <link name="link">
+        <collision name="left"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="left_panel"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="left_rail"><pose>0 1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+        <collision name="right"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="right_panel"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="right_rail"><pose>0 -1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Workshop, middle: assembly bench with a toolbox, laser cutter on a table, tool cart. -->
+    <include><uri>model://Packing_Station</uri><name>assembly_bench</name><pose>-3 0.5 0 0 0 1.571</pose></include>
+    <include><uri>model://Toolbox</uri><name>toolbox</name><pose>-3.3 0.45 0.915 0 0 0</pose></include>
+    <include><uri>model://Table</uri><name>laser_table</name><pose>-3 -3.2 0 0 0 0</pose></include>
+    <include><uri>model://laser_cutter</uri><name>laser_cutter</name><pose>-3 -3.2 1.015 0 0 1.571</pose></include>
+    <include><uri>model://StorageRack</uri><name>tool_cart</name><pose>0.3 -2.2 0 0 0 0.3</pose></include>
+
+    <!-- Delivery corner: pallet rack, pallets with boxes, drums, pallet jack. -->
+    <include><uri>model://Pallet_Rack_Section</uri><name>pallet_rack</name><pose>5.5 -5.2 0 0 0 0</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>rack_pallet_low</name><pose>4.85 -5.2 0 0 0 1.571</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>rack_pallet_high</name><pose>6.15 -5.2 1.55 0 0 1.571</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>pallet_boxes_1</name><pose>4.8 -2.2 0 0 0 0</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>pallet_boxes_2</name><pose>1.5 -5.4 0 0 0 1.571</pose></include>
+    <include><uri>model://Pallet_Standard</uri><name>pallet_empty</name><pose>7.2 -0.7 0 0 0 0</pose></include>
+    <include><uri>model://55gal_Drum</uri><name>drum_1</name><pose>7.55 -2.6 0 0 0 0</pose></include>
+    <include><uri>model://55gal_Drum</uri><name>drum_2</name><pose>7.55 -3.25 0 0 0 0</pose></include>
+    <include><uri>model://55gal_Drum</uri><name>drum_3</name><pose>6.95 -2.9 0 0 0 0</pose></include>
+    <include><uri>model://Pallet_Jack</uri><name>pallet_jack</name><pose>3.9 -0.8 0 0 0 0.4</pose></include>
+
+    <!-- Office: L desk with the PC in the north-east corner, TV on the west wall facing the sofa on the east wall, coffee corner and bookshelf on the south wall, plants in the corners. -->
+    <include><uri>model://tv_stand</uri><name>tv_stand</name><pose>3.35 1.15 0 0 0 1.5708</pose></include>
+    <include><uri>model://tv</uri><name>tv</name><pose>3.3 1.15 0.78 0 0 1.5708</pose></include>
+    <include><uri>model://office_desk</uri><name>desk</name><pose>6.63 5.26 0 0 0 0</pose></include>
+    <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>6.1 5.55 0.9 0 0 -1.5708</pose></include>
+    <include><uri>model://garden_chair</uri><name>office_chair</name><pose>6.1 4.85 0 0 0 3.1416</pose></include>
+    <include><uri>model://Desk</uri><name>coffee_table</name><pose>5.9 0.3 0 0 0 1.5708</pose></include>
+    <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>5.9 0.3 0.55 0 0 1.5708</pose></include>
+    <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>4.65 5.75 0 0 0 0</pose></include>
+    <include><uri>model://Bookshelf</uri><name>bookshelf_2</name><pose>4.6 0.25 0 0 0 3.1416</pose></include>
+    <include><uri>model://Sofa</uri><name>sofa</name><pose>7.45 2.0 0 0 0 3.1416</pose></include>
+    <include><uri>model://monstera</uri><name>plant</name><pose>3.6 5.5 0 0 0 0</pose></include>
+    <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>3.35 4.3 0 0 0 0</pose></include>
+    <include><uri>model://Fire_Extinguisher</uri><name>fire_extinguisher</name><pose>2.75 1.7 0 0 0 0</pose></include>
+
+    <!-- Stations (part 4): taped stop box on the floor where the car stops, sign on the wall.
+         Flat boxes and wall signs stay out of the lidar slice, so the map does not change. -->
+    <model name="station_printers">
+      <static>true</static>
+      <pose>-6.3 1.5 0.002 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/printers_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_printers">
+      <static>true</static>
+      <pose>-7.98 1.5 2 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/printers_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="station_bench">
+      <static>true</static>
+      <pose>-2 4.4 0.002 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/bench_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_bench">
+      <static>true</static>
+      <pose>-2 5.98 2.3 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/bench_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="station_desk">
+      <static>true</static>
+      <pose>6.1 4.0 0.002 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/desk_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_desk">
+      <static>true</static>
+      <pose>6.1 5.98 2.2 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/desk_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="station_dock">
+      <static>true</static>
+      <pose>5.5 -3.6 0.002 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="floor_box">
+          <geometry><box><size>1.0 0.8 0.002</size></box></geometry>
+          <transparency>0</transparency>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/dock_floor.png</albedo_map>
+            <roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_dock">
+      <static>true</static>
+      <pose>5.5 -0.09 2 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="sign">
+          <!-- 0.8 x 0.3 m board; it faces +x of its own frame. -->
+          <pose>0.01 0 0 0 0 0</pose>
+          <geometry><box><size>0.02 0.8 0.3</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/dock_sign.png</albedo_map>
+            <roughness>0.6</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <!-- ArUco marker spots (part 7): 15 cm placeholders at camera height (0.265 m).
+         Step 207 swaps them for real markers. 1 and 2 tell the twin printer bays apart. -->
+    <model name="marker_spot_1">
+      <static>true</static>
+      <pose>-7.995 1.5 0.265 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="square">
+          <pose>0.002 0 0 0 0 0</pose>
+          <geometry><box><size>0.004 0.15 0.15</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://markers/materials/textures/placeholder_1.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="marker_spot_2">
+      <static>true</static>
+      <pose>-7.995 -3 0.265 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="square">
+          <pose>0.002 0 0 0 0 0</pose>
+          <geometry><box><size>0.004 0.15 0.15</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://markers/materials/textures/placeholder_2.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="marker_spot_3">
+      <static>true</static>
+      <pose>2.92 1 0.265 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="square">
+          <pose>0.002 0 0 0 0 0</pose>
+          <geometry><box><size>0.004 0.15 0.15</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://markers/materials/textures/placeholder_3.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="marker_spot_4">
+      <static>true</static>
+      <pose>7.995 3.7 0.265 0 0 3.1416</pose>
+      <link name="link">
+        <visual name="square">
+          <pose>0.002 0 0 0 0 0</pose>
+          <geometry><box><size>0.004 0.15 0.15</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://markers/materials/textures/placeholder_4.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="marker_spot_5">
+      <static>true</static>
+      <pose>3 -5.995 0.265 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="square">
+          <pose>0.002 0 0 0 0 0</pose>
+          <geometry><box><size>0.004 0.15 0.15</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://markers/materials/textures/placeholder_5.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <model name="marker_spot_6">
+      <static>true</static>
+      <pose>1.8 5.995 0.265 0 0 -1.5708</pose>
+      <link name="link">
+        <visual name="square">
+          <pose>0.002 0 0 0 0 0</pose>
+          <geometry><box><size>0.004 0.15 0.15</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://markers/materials/textures/placeholder_6.png</albedo_map>
+            <roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Workshop wall gear (part 8): tool chest, welder, crate shelf on the south wall,
+         a clock above the drill press, tools on the benches. -->
+    <include><uri>model://tool_chest</uri><name>tool_chest</name><pose>-4.5 -5.72 0 0 0 1.5708</pose></include>
+    <include><uri>model://welder</uri><name>welder</name><pose>-2.6 -5.68 0 0 0 0</pose></include>
+    <include><uri>model://StorageRack</uri><name>crate_shelf</name><pose>-0.8 -5.62 0 0 0 0</pose></include>
+    <include><uri>model://plastic_crate</uri><name>crate_1</name><pose>-1.05 -5.62 1.74 0 0 0</pose></include>
+    <include><uri>model://plastic_crate</uri><name>crate_2</name><pose>-0.55 -5.62 1.74 0 0 0</pose></include>
+    <include><uri>model://plastic_crate</uri><name>crate_3</name><pose>0.05 -5.55 0 0 0 0.2</pose></include>
+    <include><uri>model://wall_clock</uri><name>wall_clock</name><pose>-5.0 5.97 2.45 0 0 0</pose></include>
+    <include><uri>model://garage_tools</uri><name>garage_tools</name><pose>-1.0 5.4 0.92 0 0 0.4</pose></include>
+    <include><uri>model://electric_drill</uri><name>electric_drill</name><pose>-2.4 0.7 0.915 0 0 1.2</pose></include>
+
+    <!-- Office extras Anis asked for: a plant in the corner and a joint half hidden on the desk. -->
+    <include><uri>model://weed_plant</uri><name>office_plant</name><pose>7.45 0.55 0 0 0 0.5</pose></include>
+    <include><uri>model://joint</uri><name>joint</name><pose>6.75 5.6 0.92 0 1.5708 0.3</pose></include>
+
+    <!-- Surfaces (part 8): Poly Haven CC0 textures, repeated every 2 m. Worn concrete floor,
+         white-painted brick on the workshop side, painted plaster in the office. -->
+    <model name="surfaces">
+      <static>true</static>
+      <link name="link">
+        <visual name="floor"><pose>0 0 0.0002 0 0 0</pose>
+          <geometry><mesh><uri>model://surfaces/meshes/floor.obj</uri></mesh></geometry>
+          <material><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
+            <albedo_map>model://surfaces/materials/textures/concrete_floor_worn_001_diff.jpg</albedo_map>
+            <normal_map>model://surfaces/materials/textures/concrete_floor_worn_001_nor.jpg</normal_map>
+            <roughness_map>model://surfaces/materials/textures/concrete_floor_worn_001_rough.jpg</roughness_map>
+            <metalness>0</metalness></metal></pbr></material></visual>
+        <visual name="walls_brick"><pose>0 0 0 0 0 0</pose>
+          <geometry><mesh><uri>model://surfaces/meshes/walls_brick.obj</uri></mesh></geometry>
+          <material><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
+            <albedo_map>model://surfaces/materials/textures/whitewashed_brick_diff.jpg</albedo_map>
+            <normal_map>model://surfaces/materials/textures/whitewashed_brick_nor.jpg</normal_map>
+            <roughness_map>model://surfaces/materials/textures/whitewashed_brick_rough.jpg</roughness_map>
+            <metalness>0</metalness></metal></pbr></material></visual>
+        <visual name="walls_plaster"><pose>0 0 0 0 0 0</pose>
+          <geometry><mesh><uri>model://surfaces/meshes/walls_plaster.obj</uri></mesh></geometry>
+          <material><diffuse>1 1 1 1</diffuse><specular>0.1 0.1 0.1 1</specular><pbr><metal>
+            <albedo_map>model://surfaces/materials/textures/painted_plaster_wall_diff.jpg</albedo_map>
+            <normal_map>model://surfaces/materials/textures/painted_plaster_wall_nor.jpg</normal_map>
+            <roughness_map>model://surfaces/materials/textures/painted_plaster_wall_rough.jpg</roughness_map>
+            <metalness>0</metalness></metal></pbr></material></visual>
+      </link>
+    </model>
+
+    <!-- Details and light (part 8). -->
+    <!-- Office carpet, grey, laid on the floor inside the office. -->
+    <model name="office_carpet">
+      <static>true</static>
+      <link name="link">
+        <visual name="carpet"><pose>5.54 3.04 0.0005 0 0 0</pose><geometry><box><size>4.92 5.92 0.001</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/carpet.png</albedo_map>
+            <roughness>1</roughness><metalness>0</metalness></metal></pbr></material></visual>
+      </link>
+    </model>
+    <!-- Ceiling: a plane that faces down. Planes are one-sided, so it hides from a camera
+         above the room and Anis can still look in from the top. -->
+    <model name="ceiling">
+      <static>true</static>
+      <link name="link">
+        <visual name="ceiling"><pose>0 0 3.5 3.14159 0 0</pose>
+          <geometry><plane><normal>0 0 1</normal><size>16.4 12.4</size></plane></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="led_1"><pose>-6 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_2"><pose>-6 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_3"><pose>-6 3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_4"><pose>-3 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_5"><pose>-3 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_6"><pose>-3 3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_7"><pose>0 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_8"><pose>0 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_9"><pose>0 3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_10"><pose>5.5 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_11"><pose>5.5 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_12"><pose>4.6 3 3.47 0 0 1.5708</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_13"><pose>6.8 3 3.47 0 0 1.5708</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+      </link>
+    </model>
+    <!-- One soft lamp under each LED panel; no shadows, to keep the simulation fast. -->
+    <light type="point" name="lamp_1">
+      <pose>-6 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_2">
+      <pose>-6 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_3">
+      <pose>-6 3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_4">
+      <pose>-3 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_5">
+      <pose>-3 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_6">
+      <pose>-3 3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_7">
+      <pose>0 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_8">
+      <pose>0 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_9">
+      <pose>0 3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_10">
+      <pose>5.5 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_11">
+      <pose>5.5 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_12">
+      <pose>4.6 3 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.5 0.5 0.48 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>6</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_13">
+      <pose>6.8 3 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.5 0.5 0.48 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>6</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+  </world>
+</sdf>

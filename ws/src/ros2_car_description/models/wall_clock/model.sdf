@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Wall clock, 0.35 x 0.03 m, 0.35 m tall. The model origin is the
+     middle of its foot print on the floor. "Wall Clock" by felipeprodev, CC BY 4.0. -->
+<sdf version="1.9">
+  <model name="wall_clock">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <pose>-0.0008 0.0953 0.1763 1.5708 0 0</pose>
+        <!-- glTF files are Y-up; roll 90 degrees stands them upright. -->
+        <geometry><mesh><uri>meshes/wall_clock.glb</uri><scale>0.0011 0.0011 0.0011</scale></mesh></geometry>
+      </visual>
+      <!-- The lidar sees this simple box, not the detailed mesh. -->
+      <collision name="collision">
+        <pose>0 0 0.1740 0 0 0</pose>
+        <geometry><box><size>0.348 0.028 0.348</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

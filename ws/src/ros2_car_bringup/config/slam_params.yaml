@@ -8,7 +8,7 @@ slam_toolbox:
     use_sim_time: true
 
     # Names of the frames (coordinate systems) and the lidar topic.
-    # map -> odom is what slam_toolbox adds; Gazebo already gives odom -> base_link.
+    # map -> odom is what slam_toolbox adds; the EKF already gives odom -> base_link.
     odom_frame: odom
     map_frame: map
     base_frame: base_link

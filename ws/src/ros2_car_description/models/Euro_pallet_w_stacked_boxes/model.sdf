@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+    <!--
+    Model: euro_pallet_w_stacked_boxes_plugin.
+    A single rigid body (one link) that represents
+      • a Euro-pallet (EN 13698-1 dimensions)
+      • a stack of cardboard boxes on top
+    A single simplified mesh represents the collision geometry of the pallet and boxes.
+    Friction / contact parameters are added only where they can interact with external bodies.
+    -->
+    <model name="euro_pallet_w_stacked_boxes_plugin" canonical_link="link" placement_frame="link">
+        <static>true</static>
+
+        <link name="link">
+            <self_collide>false</self_collide>
+
+            <visual name="visual">
+                <geometry>
+                    <mesh>
+                        <uri>model://Euro_pallet_w_stacked_boxes/meshes/euro_pallet_w_stacked_boxes.dae</uri>
+                        <scale>1 1 1</scale>
+                    </mesh>
+                </geometry>
+                <!--
+                Link of the mesh is at the center of the bottom face of the pallet.
+                -->
+                <pose>0 0 0 0 0 0</pose>
+            </visual>
+
+            <collision name="collision">
+                <geometry>
+                    <box><size>1.200 0.800 1.144</size></box>
+                </geometry>
+                <pose>0 0 0.572 0 0 0</pose>
+            </collision>
+            <!-- Mass and inertia for the combined pallet + boxes -->
+            <inertial>
+                <!--
+                <mass>200.0</mass>
+                <inertia>
+                    <ixx>16.2417</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>22.9083</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>17.3333</izz>
+                </inertia>
+                -->
+                <mass>0.1</mass>
+                <inertia>
+                    <ixx>0.016239467</ixx>
+                    <ixy>0.000000000</ixy>
+                    <ixz>0.000000000</ixz>
+                    <iyy>0.022906133</iyy>
+                    <iyz>0.000000000</iyz>
+                    <izz>0.017333333</izz>
+                </inertia>
+                <!--
+                z = whole_body.size_z/2 = (0.144 + 1)/2 = 0.572 m.
+                -->
+                <pose>0 0 0.572 0 0 0</pose>
+            </inertial>
+        </link>
+
+        <!-- <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+            <publish_link_pose>true</publish_link_pose>
+            <publish_collision_pose>false</publish_collision_pose>
+            <publish_visual_pose>false</publish_visual_pose>
+            <publish_nested_model_pose>true</publish_nested_model_pose>
+            <update_frequency>20</update_frequency>
+        </plugin> -->
+    </model>
+</sdf>
