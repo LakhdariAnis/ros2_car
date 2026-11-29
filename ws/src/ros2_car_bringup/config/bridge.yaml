@@ -8,16 +8,10 @@
   gz_type_name: gz.msgs.Twist
   direction: ROS_TO_GZ
 
-# Where the car thinks it is, counted from wheel turns.
+# Where the car thinks it is, counted from wheel turns. The EKF reads it.
 - topic_name: /odom
   ros_type_name: nav_msgs/msg/Odometry
   gz_type_name: gz.msgs.Odometry
-  direction: GZ_TO_ROS
-
-# Same position as a transform (odom -> base_link), the form RViz and Nav2 read.
-- topic_name: /tf
-  ros_type_name: tf2_msgs/msg/TFMessage
-  gz_type_name: gz.msgs.Pose_V
   direction: GZ_TO_ROS
 
 # Simulation time, so ROS 2 nodes with use_sim_time run on Gazebo's clock.
@@ -46,4 +40,18 @@
 - topic_name: /imu/data
   ros_type_name: sensor_msgs/msg/Imu
   gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+
+# True position of the car, straight from Gazebo (not from the wheels).
+# Only for checks like turn_check.py: a real car has no such topic.
+- topic_name: /ground_truth
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS
+
+# How far each wheel has turned, so robot_state_publisher can place the
+# wheels and RViz can draw them.
+- topic_name: /joint_states
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
   direction: GZ_TO_ROS

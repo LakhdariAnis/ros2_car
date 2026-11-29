@@ -20,6 +20,8 @@ def generate_launch_description():
                           'config', 'bridge.yaml')
     rviz_config = os.path.join(get_package_share_directory('ros2_car_bringup'),
                                'rviz', 'sim.rviz')
+    ekf = os.path.join(get_package_share_directory('ros2_car_bringup'),
+                       'config', 'ekf.yaml')
     gui = LaunchConfiguration('gui')
 
     return LaunchDescription([
@@ -44,10 +46,15 @@ def generate_launch_description():
                           # simulation runs slower or is paused.
                           'use_sim_time': True}]),
         # Reads the model from /robot_description and spawns it in world "room".
-        # z = 0.1 drops it a few cm so it settles on the floor.
+        # z = 0.08 drops it 1.5 cm so it settles on the floor (base_link is
+        # 0.0655 m above the wheel bottoms).
         Node(package='ros_gz_sim', executable='create', output='screen',
              arguments=['-world', 'room', '-name', 'ros2_car',
-                        '-topic', 'robot_description', '-z', '0.1']),
+                        '-topic', 'robot_description', '-z', '0.08']),
+        # EKF: blends wheels (/odom) and IMU into /odometry/filtered and the
+        # odom -> base_link transform. See config/ekf.yaml.
+        Node(package='robot_localization', executable='ekf_node', name='ekf_filter_node',
+             output='screen', parameters=[ekf]),
         # RViz shows what ROS 2 receives: lidar dots, camera picture, the car.
         Node(package='rviz2', executable='rviz2', arguments=['-d', rviz_config],
              parameters=[{'use_sim_time': True}], condition=IfCondition(LaunchConfiguration('rviz'))),
