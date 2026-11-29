@@ -35,3 +35,4 @@ electric_drill: by 15716533192, Sketchfab, https://sketchfab.com/3d-models/3a39f
 plastic_crate: by consul92, Sketchfab, https://sketchfab.com/3d-models/80030a7b36d740fa97480e9a469e9ac1, CC BY 4.0
 weed_plant: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
 joint: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0
+surfaces: textures from Poly Haven (CC0 1.0): concrete_floor_worn_001, whitewashed_brick, painted_plaster_wall, https://polyhaven.com/textures
