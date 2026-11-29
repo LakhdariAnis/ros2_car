@@ -106,6 +106,41 @@
     <include><uri>model://printer_3d</uri><name>printer_2a</name><pose>-7.5 -3.35 1.015 0 0 0</pose></include>
     <include><uri>model://printer_3d</uri><name>printer_2b</name><pose>-7.5 -2.65 1.015 0 0 0</pose></include>
 
+    <!-- Look-alike area (part 6): the two printer tables sit in identical bays, 2.2 m wide,
+         walled by 1.5 m partitions. To the lidar both bays look the same (scenario 4). -->
+    <model name="printer_bay_1">
+      <static>true</static>
+      <pose>-7.3 1.5 0 0 0 0</pose>
+      <link name="link">
+        <collision name="left"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="left_panel"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="left_rail"><pose>0 1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+        <collision name="right"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="right_panel"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="right_rail"><pose>0 -1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="printer_bay_2">
+      <static>true</static>
+      <pose>-7.3 -3 0 0 0 0</pose>
+      <link name="link">
+        <collision name="left"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="left_panel"><pose>0 1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="left_rail"><pose>0 1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+        <collision name="right"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry></collision>
+        <visual name="right_panel"><pose>0 -1.1 0.75 0 0 0</pose><geometry><box><size>1.4 0.08 1.5</size></box></geometry>
+          <material><ambient>0.55 0.62 0.68 1</ambient><diffuse>0.55 0.62 0.68 1</diffuse></material></visual>
+        <visual name="right_rail"><pose>0 -1.1 1.52 0 0 0</pose><geometry><box><size>1.42 0.1 0.04</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
     <!-- Workshop, middle: assembly bench with a toolbox, laser cutter on a table, tool cart. -->
     <include><uri>model://Packing_Station</uri><name>assembly_bench</name><pose>-3 0.5 0 0 0 1.571</pose></include>
     <include><uri>model://Toolbox</uri><name>toolbox</name><pose>-3.3 0.45 0.915 0 0 0</pose></include>
