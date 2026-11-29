@@ -53,21 +53,21 @@
       </link>
     </model>
 
-    <!-- Outer walls: 0.2 m thick, 2 m high (pose z = 1 is half the height). -->
+    <!-- Outer walls: 0.2 m thick, 3.5 m high (pose z = 1.75 is half the height). -->
     <model name="outer_walls">
       <static>true</static>
       <link name="link">
-        <collision name="north"><pose>0 6.1 1 0 0 0</pose><geometry><box><size>16.4 0.2 2</size></box></geometry></collision>
-        <visual name="north_visual"><pose>0 6.1 1 0 0 0</pose><geometry><box><size>16.4 0.2 2</size></box></geometry>
+        <collision name="north"><pose>0 6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry></collision>
+        <visual name="north_visual"><pose>0 6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry>
           <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
-        <collision name="south"><pose>0 -6.1 1 0 0 0</pose><geometry><box><size>16.4 0.2 2</size></box></geometry></collision>
-        <visual name="south_visual"><pose>0 -6.1 1 0 0 0</pose><geometry><box><size>16.4 0.2 2</size></box></geometry>
+        <collision name="south"><pose>0 -6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry></collision>
+        <visual name="south_visual"><pose>0 -6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry>
           <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
-        <collision name="east"><pose>8.1 0 1 0 0 0</pose><geometry><box><size>0.2 12 2</size></box></geometry></collision>
-        <visual name="east_visual"><pose>8.1 0 1 0 0 0</pose><geometry><box><size>0.2 12 2</size></box></geometry>
+        <collision name="east"><pose>8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry></collision>
+        <visual name="east_visual"><pose>8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry>
           <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
-        <collision name="west"><pose>-8.1 0 1 0 0 0</pose><geometry><box><size>0.2 12 2</size></box></geometry></collision>
-        <visual name="west_visual"><pose>-8.1 0 1 0 0 0</pose><geometry><box><size>0.2 12 2</size></box></geometry>
+        <collision name="west"><pose>-8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry></collision>
+        <visual name="west_visual"><pose>-8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry>
           <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
       </link>
     </model>
@@ -77,17 +77,67 @@
     <model name="office_walls">
       <static>true</static>
       <link name="link">
-        <collision name="west_low"><pose>3 1.15 1 0 0 0</pose><geometry><box><size>0.15 2.3 2</size></box></geometry></collision>
-        <visual name="west_low_visual"><pose>3 1.15 1 0 0 0</pose><geometry><box><size>0.15 2.3 2</size></box></geometry>
+        <collision name="west_low"><pose>3 1.15 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry></collision>
+        <visual name="west_low_visual"><pose>3 1.15 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry>
           <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material></visual>
-        <collision name="west_high"><pose>3 4.85 1 0 0 0</pose><geometry><box><size>0.15 2.3 2</size></box></geometry></collision>
-        <visual name="west_high_visual"><pose>3 4.85 1 0 0 0</pose><geometry><box><size>0.15 2.3 2</size></box></geometry>
+        <collision name="west_high"><pose>3 4.85 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry></collision>
+        <visual name="west_high_visual"><pose>3 4.85 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry>
           <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material></visual>
-        <collision name="south"><pose>5.5 0 1 0 0 0</pose><geometry><box><size>5.15 0.15 2</size></box></geometry></collision>
-        <visual name="south_visual"><pose>5.5 0 1 0 0 0</pose><geometry><box><size>5.15 0.15 2</size></box></geometry>
+        <collision name="south"><pose>5.5 0 1.75 0 0 0</pose><geometry><box><size>5.15 0.15 3.5</size></box></geometry></collision>
+        <visual name="south_visual"><pose>5.5 0 1.75 0 0 0</pose><geometry><box><size>5.15 0.15 3.5</size></box></geometry>
           <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material></visual>
       </link>
     </model>
+
+    <!-- Downloaded models live in models/ (licences in models/CREDITS.txt).
+         include = put a copy of that model here, at this pose (x y z roll pitch yaw). -->
+
+    <!-- Workshop, north wall: CNC mill, drill press, workbench with tool wall, metal cabinet. -->
+    <include><uri>model://cnc_mill</uri><name>cnc_mill</name><pose>-6.7 5.35 0 0 0 0</pose></include>
+    <include><uri>model://drill_press</uri><name>drill_press</name><pose>-4.9 5.4 0 0 0 0</pose></include>
+    <include><uri>model://workbench</uri><name>workbench</name><pose>-2 5.55 0 0 0 0</pose></include>
+    <include><uri>model://MetalCabinet</uri><name>metal_cabinet</name><pose>0.6 5.7 0 0 0 0</pose></include>
+
+    <!-- Workshop, west wall: two identical 3D-printer tables (1.0 m high), two printers each. -->
+    <include><uri>model://Table</uri><name>printer_table_1</name><pose>-7.5 1.5 0 0 0 1.571</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_1a</name><pose>-7.5 1.15 1.015 0 0 0</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_1b</name><pose>-7.5 1.85 1.015 0 0 0</pose></include>
+    <include><uri>model://Table</uri><name>printer_table_2</name><pose>-7.5 -3 0 0 0 1.571</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_2a</name><pose>-7.5 -3.35 1.015 0 0 0</pose></include>
+    <include><uri>model://printer_3d</uri><name>printer_2b</name><pose>-7.5 -2.65 1.015 0 0 0</pose></include>
+
+    <!-- Workshop, middle: assembly bench with a toolbox, laser cutter on a table, tool cart. -->
+    <include><uri>model://Packing_Station</uri><name>assembly_bench</name><pose>-3 0.5 0 0 0 1.571</pose></include>
+    <include><uri>model://Toolbox</uri><name>toolbox</name><pose>-3.3 0.45 0.915 0 0 0</pose></include>
+    <include><uri>model://Table</uri><name>laser_table</name><pose>-3 -3.2 0 0 0 0</pose></include>
+    <include><uri>model://laser_cutter</uri><name>laser_cutter</name><pose>-3 -3.2 1.015 0 0 1.571</pose></include>
+    <include><uri>model://StorageRack</uri><name>tool_cart</name><pose>0.3 -2.2 0 0 0 0.3</pose></include>
+
+    <!-- Delivery corner: pallet rack, pallets with boxes, drums, pallet jack. -->
+    <include><uri>model://Pallet_Rack_Section</uri><name>pallet_rack</name><pose>5.5 -5.2 0 0 0 0</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>rack_pallet_low</name><pose>4.85 -5.2 0 0 0 1.571</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>rack_pallet_high</name><pose>6.15 -5.2 1.55 0 0 1.571</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>pallet_boxes_1</name><pose>4.8 -2.2 0 0 0 0</pose></include>
+    <include><uri>model://Euro_pallet_w_stacked_boxes</uri><name>pallet_boxes_2</name><pose>1.5 -5.4 0 0 0 1.571</pose></include>
+    <include><uri>model://Pallet_Standard</uri><name>pallet_empty</name><pose>7.2 -0.7 0 0 0 0</pose></include>
+    <include><uri>model://55gal_Drum</uri><name>drum_1</name><pose>7.55 -2.6 0 0 0 0</pose></include>
+    <include><uri>model://55gal_Drum</uri><name>drum_2</name><pose>7.55 -3.25 0 0 0 0</pose></include>
+    <include><uri>model://55gal_Drum</uri><name>drum_3</name><pose>6.95 -2.9 0 0 0 0</pose></include>
+    <include><uri>model://Pallet_Jack</uri><name>pallet_jack</name><pose>3.9 -0.8 0 0 0 0.4</pose></include>
+
+    <!-- Office: standing desk with monitor and chair, coffee corner, bookshelves, sofa, plant. -->
+    <include><uri>model://Table</uri><name>desk</name><pose>7.4 4 0 0 0 1.571</pose></include>
+    <!-- pc_setup: z is 0.23 m below the table top because its cables hang below the desktop. -->
+    <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>7.4 4 0.785 0 0 3.1416</pose></include>
+    <include><uri>model://OfficeChairBlack</uri><name>office_chair</name><pose>6.5 4 0 0 0 0</pose></include>
+    <include><uri>model://Desk</uri><name>coffee_table</name><pose>7.6 1 0 0 0 0</pose></include>
+    <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>7.6 1 0.55 0 0 3.142</pose></include>
+    <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>5 5.75 0 0 0 0</pose></include>
+    <include><uri>model://Bookshelf</uri><name>bookshelf_2</name><pose>6 5.75 0 0 0 0</pose></include>
+    <include><uri>model://Sofa</uri><name>sofa</name><pose>5 0.65 0 0 0 0</pose></include>
+    <include><uri>model://monstera</uri><name>plant</name><pose>3.6 5.5 0 0 0 0</pose></include>
+    <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>7 5.65 0 0 0 0</pose></include>
+    <include><uri>model://Fire_Extinguisher</uri><name>fire_extinguisher</name><pose>2.75 1.7 0 0 0 0</pose></include>
 
   </world>
 </sdf>
