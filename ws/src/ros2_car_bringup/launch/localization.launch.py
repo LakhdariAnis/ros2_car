@@ -29,7 +29,9 @@ def generate_launch_description():
                               description='false = no RViz window'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'sim.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
+            # The saved map is of the room, so open the room world too.
+            launch_arguments={'world': 'room',
+                              'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
         # map_server: reads room.yaml/room.pgm and publishes it on /map.
         Node(package='nav2_map_server', executable='map_server', name='map_server',
              parameters=[amcl_params, sim_time, {'yaml_filename': map_yaml}]),

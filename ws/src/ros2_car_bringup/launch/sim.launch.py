@@ -1,18 +1,22 @@
-"""Start Gazebo with the room and put the car in it. gui:=false runs without a window."""
+"""Start Gazebo with a world and put the car in it. gui:=false runs without a window.
+
+world:=room opens the old room; the default is the warehouse.
+"""
 import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess
 from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import Command, LaunchConfiguration
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
-    world = os.path.join(get_package_share_directory('ros2_car_description'),
-                         'worlds', 'room.sdf')
+    world_name = LaunchConfiguration('world')
+    world = PathJoinSubstitution([get_package_share_directory('ros2_car_description'),
+                                  'worlds', [world_name, '.sdf']])
     model = os.path.join(get_package_share_directory('ros2_car_description'),
                          'urdf', 'ros2_car.urdf.xacro')
     robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
@@ -25,6 +29,8 @@ def generate_launch_description():
     gui = LaunchConfiguration('gui')
 
     return LaunchDescription([
+        DeclareLaunchArgument('world', default_value='warehouse',
+                              description='world file name in worlds/, without .sdf'),
         DeclareLaunchArgument('gui', default_value='true',
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='false',
@@ -45,11 +51,12 @@ def generate_launch_description():
                           # so every node agrees on "now" even when the
                           # simulation runs slower or is paused.
                           'use_sim_time': True}]),
-        # Reads the model from /robot_description and spawns it in world "room".
+        # Reads the model from /robot_description and spawns it in the world.
+        # The world name inside the .sdf must match its file name.
         # z = 0.08 drops it 1.5 cm so it settles on the floor (base_link is
         # 0.0655 m above the wheel bottoms).
         Node(package='ros_gz_sim', executable='create', output='screen',
-             arguments=['-world', 'room', '-name', 'ros2_car',
+             arguments=['-world', world_name, '-name', 'ros2_car',
                         '-topic', 'robot_description', '-z', '0.08']),
         # EKF: blends wheels (/odom) and IMU into /odometry/filtered and the
         # odom -> base_link transform. See config/ekf.yaml.

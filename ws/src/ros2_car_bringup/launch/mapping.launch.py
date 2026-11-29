@@ -1,4 +1,4 @@
-"""Start the simulation and draw a map of the room live while you drive.
+"""Start the simulation and draw a map of the world live while you drive.
 
 Same arguments as sim.launch.py: gui:=false hides Gazebo, rviz:=false hides RViz
 (here RViz is on by default, because the map is the point).
@@ -20,6 +20,8 @@ def generate_launch_description():
     rviz_config = os.path.join(bringup, 'rviz', 'mapping.rviz')
 
     return LaunchDescription([
+        DeclareLaunchArgument('world', default_value='warehouse',
+                              description='world file name in worlds/, without .sdf'),
         DeclareLaunchArgument('gui', default_value='true',
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true',
@@ -28,7 +30,8 @@ def generate_launch_description():
         # own RViz with the map layout.
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'sim.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
+            launch_arguments={'world': LaunchConfiguration('world'),
+                              'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
         # slam_toolbox: reads /scan and odom -> base_link, publishes /map and
         # the map -> odom correction. "async" = it may skip scans when busy,
         # so the car never waits for the mapper. Its own launch file is used
