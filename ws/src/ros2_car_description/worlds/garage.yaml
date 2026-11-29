@@ -1,0 +1,64 @@
+# Facts about garage.sdf that later steps need. Poses are x, y in metres and
+# yaw in radians (0 = facing +x, 1.5708 = facing +y), in the world frame.
+# The car spawns at the world origin, so at the start the map and odom frames match it.
+
+start: {x: 0.0, y: 0.0, yaw: 0.0}
+
+# Where the car stops for each station: the middle of its taped stop box, facing
+# the object. Each has a sign on the wall above it.
+stations:
+  printers: {x: -6.3, y: 1.5, yaw: 3.1416}   # 3D-printer table in bay 1
+  bench: {x: -2.0, y: 4.4, yaw: 1.5708}      # red workbench with the tool wall
+  desk: {x: 6.1, y: 4.0, yaw: 1.5708}        # office L desk with the PC, through the door
+  dock: {x: 5.5, y: -3.6, yaw: -1.5708}      # pallet rack in the delivery corner
+
+# Scenario 3: where the surprise box drops. Open floor between the workshop and the
+# dock, on the way from the dock to the office door, about 2.4 m of room to swerve.
+obstacle_spot: {x: 2.2, y: -1.4}
+
+# Scenario 4: two printer bays that look the same to the lidar (same table, same
+# 1.5 m partitions, 2.2 m apart). Poses are the bay mouths, facing the back wall.
+lookalike:
+  bay_1: {x: -6.3, y: 1.5, yaw: 3.1416}
+  bay_2: {x: -6.3, y: -3.0, yaw: 3.1416}
+
+# Scenario 5: wall spots for 15 cm ArUco markers at camera height (z = 0.265 m).
+# yaw is the direction the marker faces. Spots 1 and 2 tell the two bays apart.
+markers:
+  size: 0.15
+  z: 0.265
+  spots:
+    1: {x: -7.995, y: 1.5, yaw: 0.0}        # back wall of bay 1, under the table
+    2: {x: -7.995, y: -3.0, yaw: 0.0}       # back wall of bay 2, under the table
+    3: {x: 2.92, y: 1.0, yaw: 3.1416}       # office wall, workshop side, by the door
+    4: {x: 7.995, y: 3.7, yaw: 3.1416}      # office east wall, between sofa and desk
+    5: {x: 3.0, y: -5.995, yaw: 1.5708}     # south wall, left of the pallet rack
+    6: {x: 1.8, y: 5.995, yaw: -1.5708}     # north wall, right of the metal cabinet
+
+# Step 208b: free spots for Anis's easter eggs (his picks are in the 208b plan).
+# z is the surface height. The office plant and the joint are already in place.
+easter_eggs:
+  workbench_top: {x: -1.6, y: 5.5, z: 0.92}     # portal gun
+  pallet_rack_top: {x: 5.5, y: -5.2, z: 3.06}   # Pickle Rick, with air vents on the south wall above the rack
+  office_sofa: {x: 7.45, y: 2.0, z: 0.45}       # sleeping cat
+  office_wall_frame: {x: 3.08, y: 4.8, z: 1.7}  # Tony Soprano picture, office west wall
+  bookshelf: {x: 4.65, y: 5.75, z: 1.2}         # old car tribute, books
+  desk_top: {x: 6.9, y: 5.4, z: 0.9}            # lighter, Timimoun tea cup, second screen
+  workshop_corner: {x: -7.3, y: -5.3, z: 0.0}   # free floor corner behind bay 2
+  built:
+    office_plant: {x: 7.45, y: 0.55}
+    joint: {x: 6.75, y: 5.6}
+
+# A loop for mapping that passes every area and comes back to the start.
+# Straight lines between these points stay clear of every object.
+loop_route:
+  - {x: -1.0, y: 2.8}    # north side of the workshop
+  - {x: -5.6, y: 2.8}    # past the bench, the drill press and the CNC
+  - {x: -5.6, y: -4.6}   # down the aisle past both printer bays
+  - {x: 0.5, y: -4.4}    # along the south wall: tool chest, welder, crate shelf
+  - {x: 5.5, y: -3.6}    # dock, in front of the pallet rack
+  - {x: 2.4, y: -3.0}    # back out of the delivery corner
+  - {x: 2.2, y: 3.0}     # north past the obstacle spot to the office door
+  - {x: 5.2, y: 2.8}     # into the office
+  - {x: 2.2, y: 3.0}     # out through the door
+  - {x: 0.0, y: 0.0}     # back to the start

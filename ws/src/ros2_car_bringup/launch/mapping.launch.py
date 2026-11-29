@@ -20,7 +20,7 @@ def generate_launch_description():
     rviz_config = os.path.join(bringup, 'rviz', 'mapping.rviz')
 
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='warehouse',
+        DeclareLaunchArgument('world', default_value='garage',
                               description='world file name in worlds/, without .sdf'),
         DeclareLaunchArgument('gui', default_value='true',
                               description='false = no Gazebo window'),

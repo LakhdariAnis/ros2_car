@@ -1,6 +1,6 @@
 """Start Gazebo with a world and put the car in it. gui:=false runs without a window.
 
-world:=room opens the old room; the default is the warehouse.
+world:=room opens the old room; the default is the garage.
 """
 import os
 
@@ -29,7 +29,7 @@ def generate_launch_description():
     gui = LaunchConfiguration('gui')
 
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='warehouse',
+        DeclareLaunchArgument('world', default_value='garage',
                               description='world file name in worlds/, without .sdf'),
         DeclareLaunchArgument('gui', default_value='true',
                               description='false = no Gazebo window'),

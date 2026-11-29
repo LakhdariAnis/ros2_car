@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <!--
-  The warehouse for the SLAM talk, designed by Anis: 16 m (x) by 12 m (y),
-  from x = -8 to 8 and y = -6 to 6. Two rooms:
-    - the warehouse hall, x = -8 to 3 (and the dock corner, x = 3 to 8, y < 0)
-    - the office, x = 3 to 8 and y = 0 to 6, reached through a 1.4 m door
-      in its west wall at y = 3.
+  "garage": the maker's workshop Anis designed for the SLAM talk (step 202b).
+  16 m (x) by 12 m (y), from x = -8 to 8 and y = -6 to 6. Two rooms:
+    - the workshop, x = -8 to 3 (with the delivery corner, x = 3 to 8, y < 0)
+    - the office, x = 3 to 8 and y = 0 to 6, through a 1.4 m door at y = 3
+  The facts later steps need (start, stations, marker spots, ...) are in garage.yaml.
   The lidar sees only things 0.30 m or higher, so every wall is much taller.
   Gazebo reads units in metres. A "model" is one object, a "link" its solid part.
 -->
 <sdf version="1.9">
-  <world name="warehouse">
+  <world name="garage">
 
     <!-- Plugins ("systems") give the world its abilities. -->
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
