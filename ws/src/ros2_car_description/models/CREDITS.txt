@@ -14,7 +14,6 @@ Fire_Extinguisher: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/Op
 laser_cutter: by Mhanif81, Sketchfab, https://sketchfab.com/3d-models/ca28b8168acb4716993c021965088a93, CC BY 4.0
 MetalCabinet: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/MetalCabinet, CC BY 4.0
 monstera: by ChubbyPanda, Sketchfab, https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629, CC BY 4.0
-OfficeChairBlack: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/OfficeChairBlack, CC BY 4.0
 Packing_Station: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Packing_Station, CC BY 4.0
 Pallet_Jack: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Pallet_Jack, CC BY 4.0
 Pallet_Rack_Section: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Pallet_Rack_Section, CC BY 4.0
@@ -26,7 +25,7 @@ Table: by Nate Koenig, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/
 Toolbox: by OpenRobotics, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Toolbox, CC0 1.0
 TrashBin: by Roselle Carmen, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/TrashBin, CC BY 4.0
 workbench: by jjchalupnik, Sketchfab, https://sketchfab.com/3d-models/9634d6a81a494925a909512c8048f446, CC BY 4.0
-pc_setup: by Yolala3d, Sketchfab, https://sketchfab.com/3d-models/d1d8282c9916438091f11aeb28787b66, CC BY 4.0; screen picture replaced with an Arch Linux desktop drawn for this project
+pc_setup: by Yolala3d, Sketchfab, https://sketchfab.com/3d-models/d1d8282c9916438091f11aeb28787b66, CC BY 4.0; own desktop and a hanging cable removed, screen picture replaced with an Arch Linux desktop drawn for this project
 tool_chest: by kird3rf, Sketchfab, https://sketchfab.com/3d-models/7bdb028ee24e473c9c44f0aefdf1641e, CC BY 4.0
 welder: by kird3rf, Sketchfab, https://sketchfab.com/3d-models/d0035d16d7024132814128cba7643aab, CC BY 4.0
 wall_clock: by felipeprodev, Sketchfab, https://sketchfab.com/3d-models/2e964ac0242e4b1789adfd9549c653dc, CC BY 4.0
@@ -36,3 +35,7 @@ plastic_crate: by consul92, Sketchfab, https://sketchfab.com/3d-models/80030a7b3
 weed_plant: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
 joint: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0
 surfaces: textures from Poly Haven (CC0 1.0): concrete_floor_worn_001, whitewashed_brick, painted_plaster_wall, https://polyhaven.com/textures
+tv: by dark-minaz, Sketchfab, https://sketchfab.com/3d-models/ad875d901adb45309134dd3ee077e0c6, CC BY 4.0; display base removed, screen switched off
+tv_stand: by maxsbond.work, Sketchfab, https://sketchfab.com/3d-models/1fd5aaf7ede3441986d193403aa36893, CC BY 4.0
+office_desk: by JinhongJeong, Sketchfab, https://sketchfab.com/3d-models/f63cfecaf29244a286a39c7180aa1329, CC BY-NC 4.0 (non-commercial use only)
+garden_chair: by kuuttisiitonen, Sketchfab, https://sketchfab.com/3d-models/68089dce5fa1461981d690f1cfd657fa, CC BY 4.0
