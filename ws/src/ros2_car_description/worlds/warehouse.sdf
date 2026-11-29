@@ -166,7 +166,7 @@
     <include><uri>model://tv</uri><name>tv</name><pose>3.3 1.15 0.78 0 0 1.5708</pose></include>
     <include><uri>model://office_desk</uri><name>desk</name><pose>6.63 5.26 0 0 0 0</pose></include>
     <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>6.1 5.55 0.9 0 0 -1.5708</pose></include>
-    <include><uri>model://garden_chair</uri><name>office_chair</name><pose>5.0 4.6 0 0 0 -0.6</pose></include>
+    <include><uri>model://garden_chair</uri><name>office_chair</name><pose>6.1 4.85 0 0 0 -1.5708</pose></include>
     <include><uri>model://Desk</uri><name>coffee_table</name><pose>5.9 0.3 0 0 0 1.5708</pose></include>
     <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>5.9 0.3 0.55 0 0 1.5708</pose></include>
     <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>4.65 5.75 0 0 0 0</pose></include>
