@@ -172,7 +172,7 @@
     <include><uri>model://Bookshelf</uri><name>bookshelf_2</name><pose>6 5.75 0 0 0 0</pose></include>
     <include><uri>model://Sofa</uri><name>sofa</name><pose>5 0.65 0 0 0 0</pose></include>
     <include><uri>model://monstera</uri><name>plant</name><pose>3.6 5.5 0 0 0 0</pose></include>
-    <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>7 5.65 0 0 0 0</pose></include>
+    <include><uri>model://TrashBin</uri><name>trash_bin</name><pose>6.7 5.7 0 0 0 0</pose></include>
     <include><uri>model://Fire_Extinguisher</uri><name>fire_extinguisher</name><pose>2.75 1.7 0 0 0 0</pose></include>
 
     <!-- Stations (part 4): taped stop box on the floor where the car stops, sign on the wall.
@@ -365,6 +365,22 @@
         </visual>
       </link>
     </model>
+    <!-- Workshop wall gear (part 8): tool chest, welder, crate shelf on the south wall,
+         a clock above the drill press, tools on the benches. -->
+    <include><uri>model://tool_chest</uri><name>tool_chest</name><pose>-4.5 -5.72 0 0 0 1.5708</pose></include>
+    <include><uri>model://welder</uri><name>welder</name><pose>-2.6 -5.68 0 0 0 0</pose></include>
+    <include><uri>model://StorageRack</uri><name>crate_shelf</name><pose>-0.8 -5.62 0 0 0 0</pose></include>
+    <include><uri>model://plastic_crate</uri><name>crate_1</name><pose>-1.05 -5.62 1.74 0 0 0</pose></include>
+    <include><uri>model://plastic_crate</uri><name>crate_2</name><pose>-0.55 -5.62 1.74 0 0 0</pose></include>
+    <include><uri>model://plastic_crate</uri><name>crate_3</name><pose>0.05 -5.55 0 0 0 0.2</pose></include>
+    <include><uri>model://wall_clock</uri><name>wall_clock</name><pose>-5.0 5.97 2.45 0 0 0</pose></include>
+    <include><uri>model://garage_tools</uri><name>garage_tools</name><pose>-1.0 5.4 0.92 0 0 0.4</pose></include>
+    <include><uri>model://electric_drill</uri><name>electric_drill</name><pose>-2.4 0.7 0.915 0 0 1.2</pose></include>
+
+    <!-- Office extras Anis asked for: a plant in the corner and a joint half hidden on the desk. -->
+    <include><uri>model://weed_plant</uri><name>office_plant</name><pose>7.45 5.45 0 0 0 0.5</pose></include>
+    <include><uri>model://joint</uri><name>joint</name><pose>7.62 3.8 1.09 0 1.5708 0.3</pose></include>
+
     <!-- Details and light (part 8). -->
     <!-- Office carpet, grey, laid on the floor inside the office. -->
     <model name="office_carpet">
