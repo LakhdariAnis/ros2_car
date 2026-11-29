@@ -23,7 +23,7 @@
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
 
     <scene>
-      <ambient>0.45 0.45 0.45 1</ambient>
+      <ambient>0.55 0.55 0.55 1</ambient>
       <background>0.6 0.75 0.9 1</background>
       <shadows>true</shadows>
       <sky/>
@@ -33,11 +33,11 @@
       <cast_shadows>true</cast_shadows>
       <pose>0 0 10 0 0 0</pose>
       <direction>-0.3 0.2 -1</direction>
-      <diffuse>0.9 0.9 0.9 1</diffuse>
-      <specular>0.2 0.2 0.2 1</specular>
+      <diffuse>0.6 0.6 0.6 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
     </light>
 
-    <!-- Floor: a flat concrete plate whose top is at z = 0. -->
+    <!-- Floor: grey epoxy (satin, not shiny), top at z = 0. -->
     <model name="floor">
       <static>true</static>
       <link name="link">
@@ -48,7 +48,8 @@
         <visual name="visual">
           <pose>0 0 -0.05 0 0 0</pose>
           <geometry><box><size>16.4 12.4 0.1</size></box></geometry>
-          <material><ambient>0.55 0.55 0.53 1</ambient><diffuse>0.55 0.55 0.53 1</diffuse></material>
+          <material><ambient>0.5 0.53 0.56 1</ambient><diffuse>0.5 0.53 0.56 1</diffuse><specular>0.25 0.25 0.25 1</specular>
+            <pbr><metal><roughness>0.45</roughness><metalness>0</metalness></metal></pbr></material>
         </visual>
       </link>
     </model>
@@ -59,16 +60,16 @@
       <link name="link">
         <collision name="north"><pose>0 6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry></collision>
         <visual name="north_visual"><pose>0 6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry>
-          <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
         <collision name="south"><pose>0 -6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry></collision>
         <visual name="south_visual"><pose>0 -6.1 1.75 0 0 0</pose><geometry><box><size>16.4 0.2 3.5</size></box></geometry>
-          <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
         <collision name="east"><pose>8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry></collision>
         <visual name="east_visual"><pose>8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry>
-          <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
         <collision name="west"><pose>-8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry></collision>
         <visual name="west_visual"><pose>-8.1 0 1.75 0 0 0</pose><geometry><box><size>0.2 12 3.5</size></box></geometry>
-          <material><ambient>0.85 0.83 0.78 1</ambient><diffuse>0.85 0.83 0.78 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
       </link>
     </model>
 
@@ -79,13 +80,13 @@
       <link name="link">
         <collision name="west_low"><pose>3 1.15 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry></collision>
         <visual name="west_low_visual"><pose>3 1.15 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry>
-          <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
         <collision name="west_high"><pose>3 4.85 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry></collision>
         <visual name="west_high_visual"><pose>3 4.85 1.75 0 0 0</pose><geometry><box><size>0.15 2.3 3.5</size></box></geometry>
-          <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
         <collision name="south"><pose>5.5 0 1.75 0 0 0</pose><geometry><box><size>5.15 0.15 3.5</size></box></geometry></collision>
         <visual name="south_visual"><pose>5.5 0 1.75 0 0 0</pose><geometry><box><size>5.15 0.15 3.5</size></box></geometry>
-          <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material></visual>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.93 0.93 0.91 1</diffuse></material></visual>
       </link>
     </model>
 
@@ -364,5 +365,159 @@
         </visual>
       </link>
     </model>
+    <!-- Details and light (part 8). -->
+    <!-- Office carpet, grey, laid on the floor inside the office. -->
+    <model name="office_carpet">
+      <static>true</static>
+      <link name="link">
+        <visual name="carpet"><pose>5.54 3.04 0.0005 0 0 0</pose><geometry><box><size>4.92 5.92 0.001</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse><pbr><metal>
+            <albedo_map>model://stations/materials/textures/carpet.png</albedo_map>
+            <roughness>1</roughness><metalness>0</metalness></metal></pbr></material></visual>
+      </link>
+    </model>
+    <!-- Yellow robot lane, 1.2 m wide: from the printers along the hall, through the door to
+         the desk, and a branch down to the dock. The obstacle spot (2.2, -1.4) is inside it. -->
+    <model name="lane_lines">
+      <static>true</static>
+      <link name="link">
+        <visual name="l0"><pose>-0.05 3.6 0.001 0 0 0</pose><geometry><box><size>11.16 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+        <visual name="l1"><pose>-2.1 2.4 0.001 0 0 0</pose><geometry><box><size>7.06 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+        <visual name="l2"><pose>1.4 -0.9 0.001 0 0 0</pose><geometry><box><size>0.06 6.66 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+        <visual name="l3"><pose>3.15 -4.2 0.001 0 0 0</pose><geometry><box><size>3.56 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+        <visual name="l4"><pose>4.05 2.4 0.001 0 0 0</pose><geometry><box><size>2.96 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+        <visual name="l5"><pose>2.6 -0.3 0.001 0 0 0</pose><geometry><box><size>0.06 5.46 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+        <visual name="l6"><pose>3.75 -3 0.001 0 0 0</pose><geometry><box><size>2.36 0.06 0.002</size></box></geometry><material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- Ceiling: a plane that faces down. Planes are one-sided, so it hides from a camera
+         above the room and Anis can still look in from the top. -->
+    <model name="ceiling">
+      <static>true</static>
+      <link name="link">
+        <visual name="ceiling"><pose>0 0 3.5 3.14159 0 0</pose>
+          <geometry><plane><normal>0 0 1</normal><size>16.4 12.4</size></plane></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="led_1"><pose>-6 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_2"><pose>-6 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_3"><pose>-6 3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_4"><pose>-3 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_5"><pose>-3 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_6"><pose>-3 3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_7"><pose>0 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_8"><pose>0 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_9"><pose>0 3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_10"><pose>5.5 -3.5 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_11"><pose>5.5 0 3.47 0 0 0</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_12"><pose>4.6 3 3.47 0 0 1.5708</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+        <visual name="led_13"><pose>6.8 3 3.47 0 0 1.5708</pose><geometry><box><size>1.2 0.3 0.03</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive></material></visual>
+      </link>
+    </model>
+    <!-- One soft lamp under each LED panel; no shadows, to keep the simulation fast. -->
+    <light type="point" name="lamp_1">
+      <pose>-6 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_2">
+      <pose>-6 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_3">
+      <pose>-6 3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_4">
+      <pose>-3 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_5">
+      <pose>-3 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_6">
+      <pose>-3 3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_7">
+      <pose>0 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_8">
+      <pose>0 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_9">
+      <pose>0 3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_10">
+      <pose>5.5 -3.5 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_11">
+      <pose>5.5 0 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.55 0.55 0.52 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>8</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.01</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_12">
+      <pose>4.6 3 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.5 0.5 0.48 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>6</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+    <light type="point" name="lamp_13">
+      <pose>6.8 3 3.3 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.5 0.5 0.48 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <attenuation><range>6</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
   </world>
 </sdf>
