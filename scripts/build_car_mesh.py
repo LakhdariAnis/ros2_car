@@ -75,6 +75,19 @@ for t in tyres:
     parts = [o for o in keep if all(abs((a + b) / 2 - ci) < 0.1 and b - a < 0.2 for a, b, ci in zip(*wb(o), c)) and abs(wb(o)[0][1] + wb(o)[1][1]) / 2 > 0.19]
     wheels[name] = (c, mx[2] - mn[2], parts)
 body = [o for o in keep if not any(o in p for _, _, p in wheels.values())]
+# The plates on top of the roof are modelled facing down. Gazebo hides the back of a
+# face, so they vanished and the lidar looked like it floated: flip their down faces.
+# Skip the black roof panel below them (its rim faces down on purpose) and the small
+# roof letters (facing down keeps them hidden).
+flipped = 0
+for o in body:
+    mn, mx = wb(o)
+    if mn[2] < 0.6 or max(b - a for a, b in zip(mn, mx)) < 0.05: continue
+    for p in o.data.polygons:
+        if p.center.z > 0.6 and p.normal.z < -0.5:
+            p.flip(); flipped += 1
+    o.data.update()
+print('FLIPPED roof faces:', flipped)
 
 hi = [max(wb(o)[1][i] for o in keep) for i in range(3)]
 info = {'scale': round(s, 4), 'size_m': [round(L * s, 3), round(W * s, 3), round(hi[2], 3)]}
