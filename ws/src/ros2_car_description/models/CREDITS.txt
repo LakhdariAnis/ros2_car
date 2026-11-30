@@ -39,3 +39,6 @@ tv: by dark-minaz, Sketchfab, https://sketchfab.com/3d-models/ad875d901adb453091
 tv_stand: by maxsbond.work, Sketchfab, https://sketchfab.com/3d-models/1fd5aaf7ede3441986d193403aa36893, CC BY 4.0
 office_desk: by JinhongJeong, Sketchfab, https://sketchfab.com/3d-models/f63cfecaf29244a286a39c7180aa1329, CC BY-NC 4.0 (non-commercial use only)
 garden_chair: by kuuttisiitonen, Sketchfab, https://sketchfab.com/3d-models/68089dce5fa1461981d690f1cfd657fa, CC BY 4.0
+
+The simulated car (meshes/zeery_*.glb), not a static world model:
+ZEERY Autonomous Delivery Robot: by eltayerkebulan, Sketchfab, https://sketchfab.com/3d-models/zeery-autonomous-delivery-robot-351bfef8e7f6496ea78a72f0b45e1d12, CC BY 4.0; lettering and the second robot removed, recoloured slate blue, wheels split off by scripts/build_car_mesh.py. The car is a simulation built with this model; there is no real ZEERY robot in this project.
