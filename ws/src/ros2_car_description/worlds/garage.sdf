@@ -379,8 +379,8 @@
     <include><uri>model://electric_drill</uri><name>electric_drill</name><pose>-2.4 0.7 0.915 0 0 1.2</pose></include>
 
     <!-- Office extras Anis asked for: a plant in the corner and a joint half hidden on the desk. -->
-    <include><uri>model://weed_plant</uri><name>office_plant</name><pose>7.45 0.55 0 0 0 0.5</pose></include>
-    <include><uri>model://joint</uri><name>joint</name><pose>6.75 5.6 0.92 0 1.5708 0.3</pose></include>
+    <include><uri>model://egg_potted_leaf</uri><name>office_plant</name><pose>7.45 0.55 0 0 0 0.5</pose></include>
+    <include><uri>model://egg_paper_roll</uri><name>egg_paper_roll</name><pose>6.75 5.6 0.92 0 1.5708 0.3</pose></include>
 
     <!-- Surfaces (part 8): Poly Haven CC0 textures, repeated every 2 m. Worn concrete floor,
          white-painted brick on the workshop side, painted plaster in the office. -->

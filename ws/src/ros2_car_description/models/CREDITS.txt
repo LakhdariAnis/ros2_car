@@ -11,7 +11,7 @@ Desk: by Roselle Carmen, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fue
 drill_press: by jake.martinez, Sketchfab, https://sketchfab.com/3d-models/c89d0f20cb9e421c94606540df665d82, CC BY 4.0
 Euro_pallet_w_stacked_boxes: by Juan Francisco Rascón Crespo, Gazebo Fuel, https://app.gazebosim.org/jfrascon/fuel/models/Euro_pallet_w_stacked_boxes, CC BY 4.0
 Fire_Extinguisher: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Fire%20Extinguisher, CC BY 4.0
-laser_cutter: by Mhanif81, Sketchfab, https://sketchfab.com/3d-models/ca28b8168acb4716993c021965088a93, CC BY 4.0
+laser_cutter: by Mhanif81, Sketchfab, https://sketchfab.com/3d-models/ca28b8168acb4716993c021965088a93, CC BY 4.0, edge lines removed
 MetalCabinet: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/MetalCabinet, CC BY 4.0
 monstera: by ChubbyPanda, Sketchfab, https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629, CC BY 4.0
 Packing_Station: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Packing_Station, CC BY 4.0
@@ -32,10 +32,13 @@ wall_clock: by felipeprodev, Sketchfab, https://sketchfab.com/3d-models/2e964ac0
 garage_tools: by ponchoguy, Sketchfab, https://sketchfab.com/3d-models/73d86f7b3fbf4363ad2464794fa0f5f1, CC BY 4.0
 electric_drill: by 15716533192, Sketchfab, https://sketchfab.com/3d-models/3a39f00e440148efb8b8d08730758ab1, CC BY 4.0
 plastic_crate: by consul92, Sketchfab, https://sketchfab.com/3d-models/80030a7b36d740fa97480e9a469e9ac1, CC BY 4.0
-weed_plant: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
-joint: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0
+egg_potted_leaf: by KraChka, Sketchfab, https://sketchfab.com/3d-models/7bd2181111494938a6cda55ca244d4c0, CC BY 4.0
+egg_paper_roll: by krisitof, Sketchfab, https://sketchfab.com/3d-models/c91b6896fa41446c96feb09ed0002a3a, CC BY 4.0
 surfaces: textures from Poly Haven (CC0 1.0): concrete_floor_worn_001, whitewashed_brick, painted_plaster_wall, https://polyhaven.com/textures
 tv: by dark-minaz, Sketchfab, https://sketchfab.com/3d-models/ad875d901adb45309134dd3ee077e0c6, CC BY 4.0; display base removed, screen switched off
 tv_stand: by maxsbond.work, Sketchfab, https://sketchfab.com/3d-models/1fd5aaf7ede3441986d193403aa36893, CC BY 4.0
 office_desk: by JinhongJeong, Sketchfab, https://sketchfab.com/3d-models/f63cfecaf29244a286a39c7180aa1329, CC BY-NC 4.0 (non-commercial use only)
 garden_chair: by kuuttisiitonen, Sketchfab, https://sketchfab.com/3d-models/68089dce5fa1461981d690f1cfd657fa, CC BY 4.0
+
+The simulated car (meshes/zeery_*.glb), not a static world model:
+ZEERY Autonomous Delivery Robot: by eltayerkebulan, Sketchfab, https://sketchfab.com/3d-models/zeery-autonomous-delivery-robot-351bfef8e7f6496ea78a72f0b45e1d12, CC BY 4.0; lettering and the second robot removed, recoloured slate blue, wheels split off by scripts/build_car_mesh.py. The car is a simulation built with this model; there is no real ZEERY robot in this project.

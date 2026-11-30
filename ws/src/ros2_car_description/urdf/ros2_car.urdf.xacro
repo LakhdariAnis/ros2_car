@@ -1,54 +1,68 @@
 <?xml version="1.0"?>
 <!--
-  The simulated car. Its 3D look, sizes, mass and wheel layout come from
-  Clearpath's open Jackal model (jackal_description and clearpath_common,
-  BSD licence, see meshes/LICENSE.*). The Jackal is a real 4-wheel research
-  robot: 508 x 430 x 250 mm, about 17 kg. This is a simulation built with
-  their model; we do not have a Jackal. Like the old real car it drives
-  "tank-style": 4 fixed wheels, no steering.
+  The simulated car: a slate-blue delivery robot. Its 3D look comes from
+  "ZEERY Autonomous Delivery Robot" by eltayerkebulan on Sketchfab,
+  https://sketchfab.com/3d-models/zeery-autonomous-delivery-robot-351bfef8e7f6496ea78a72f0b45e1d12,
+  CC BY 4.0. scripts/build_car_mesh.py removed its lettering, recoloured it
+  and split off the wheels. This is a simulation built with that model; no
+  real ZEERY robot exists in this project. The lidar shape is Clearpath's
+  Hokuyo UST-10 (clearpath_common, BSD licence, see meshes/LICENSE.*).
+  Like the old real car it drives "tank-style": 4 fixed wheels, no steering.
 
   A "link" is one rigid piece (the body, one wheel). A "joint" says how two
   links connect and whether they can move. Every link is also a "frame": a
   point with its own x, y, z axes that other parts are measured from.
   x points forward, y left, z up. base_link sits at the bottom of the body,
-  6.55 cm above the floor (the same place as in Clearpath's model).
+  5.9 cm above the floor.
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ros2_car">
 
-  <!-- One place for every size, in metres and kg (Clearpath's numbers). -->
-  <xacro:property name="body_length" value="0.42"/>
-  <xacro:property name="body_width" value="0.31"/>
-  <xacro:property name="body_height" value="0.184"/>
-  <xacro:property name="ground_clearance" value="0.0655"/>
-  <xacro:property name="wheel_radius" value="0.098"/>
-  <xacro:property name="wheel_width" value="0.04"/>
-  <xacro:property name="wheel_mass" value="0.477"/>
-  <xacro:property name="wheel_mu_side" value="0.3"/>
+  <!-- One place for every size, in metres and kg. The sizes are measured
+       from the mesh (build_car_mesh.py prints them). -->
+  <xacro:property name="ground_clearance" value="0.059"/>
+  <!-- Collision box around the body, from the bottom of the body to the roof. -->
+  <xacro:property name="body_length" value="0.572"/>
+  <xacro:property name="body_width" value="0.396"/>
+  <xacro:property name="body_height" value="0.569"/>
+  <xacro:property name="body_x" value="-0.014"/>
+  <!-- Highest point of the roof, measured from base_link. -->
+  <xacro:property name="roof_z" value="0.569"/>
+  <xacro:property name="body_mass" value="21.0"/>
+  <xacro:property name="wheel_radius" value="0.0925"/>
+  <xacro:property name="wheel_width" value="0.054"/>
+  <xacro:property name="wheel_mass" value="1.0"/>
+  <xacro:property name="wheel_mu_side" value="0.8"/>
   <xacro:property name="wheel_mu_roll" value="1.0"/>
-  <!-- Front and rear axles are 0.262 m apart, left and right wheels 0.376 m. -->
-  <xacro:property name="wheel_x" value="0.131"/>
-  <xacro:property name="wheel_y" value="0.1878"/>
+  <!-- Front and rear axles are 0.475 m apart, left and right wheels 0.45 m. -->
+  <xacro:property name="wheel_x" value="0.2375"/>
+  <xacro:property name="wheel_y" value="0.225"/>
   <xacro:property name="wheel_z" value="${wheel_radius - ground_clearance}"/>
   <xacro:property name="meshes" value="package://ros2_car_description/meshes"/>
   <!-- The wheel separation the drive uses for its maths. Bigger than the real
-       0.376 m because 4 wheels scrub sideways in a turn, so the car turns less
+       0.45 m because 4 wheels scrub sideways in a turn, so the car turns less
        than two thin wheels would. Measured: command a full turn, compare the
        wheel count with Gazebo's true pose (turn_check.py), scale until equal. -->
-  <xacro:property name="drive_separation" value="0.417"/>
+  <xacro:property name="drive_separation" value="0.504"/>
   <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning. -->
   <xacro:property name="max_linear" value="1.0"/>
   <xacro:property name="max_angular" value="2.0"/>
+  <!-- Cyan of the LEDs and the underglow (red green blue, 0 to 1). -->
+  <xacro:property name="led" value="0.18 0.77 0.9"/>
+  <!-- glTF files (.glb) are "Y-up": their up is y, ours is z. Roll 90 degrees
+       to stand them upright, like the garage models. -->
+  <xacro:property name="y_up" value="${pi / 2} 0 0"/>
 
   <material name="dark_grey"><color rgba="0.2 0.2 0.2 1"/></material>
-  <material name="yellow"><color rgba="0.9 0.72 0.05 1"/></material>
-  <material name="black"><color rgba="0.08 0.08 0.08 1"/></material>
+  <material name="black"><color rgba="0.02 0.02 0.02 1"/></material>
+  <material name="cyan"><color rgba="${led} 1"/></material>
 
   <!--
     How a part looks in Gazebo: its colour, plus "PBR" (physically based
     rendering) settings that say how light bounces off it, like in a photo.
     metalness: 0 = plastic or rubber, 1 = bare metal.
     roughness: 0 = mirror shiny, 1 = completely matte.
-    RViz ignores this and shows the plain colour.
+    RViz ignores this and shows the plain colour. The .glb meshes bring their
+    own colours, so they do not need this.
   -->
   <xacro:macro name="looks" params="link rgb metalness roughness">
     <gazebo reference="${link}">
@@ -65,63 +79,117 @@
 
   <!-- Body. base_link is the root frame: everything else hangs from it. -->
   <link name="base_link">
-    <!-- The 3D shape: Clearpath's body. -->
+    <!-- The 3D shape: the ZEERY body, slate blue with cyan LED strips.
+         The mesh has its floor at 0, so move it down to the floor. -->
     <visual>
-      <origin xyz="0 0 ${-ground_clearance}" rpy="${pi / 2} 0 ${pi / 2}"/>
-      <geometry><mesh filename="${meshes}/jackal-base.stl"/></geometry>
-      <material name="dark_grey"/>
+      <origin xyz="0 0 ${-ground_clearance}" rpy="${y_up}"/>
+      <geometry><mesh filename="${meshes}/zeery_body.glb"/></geometry>
     </visual>
     <!-- Collision: the shape the physics engine bumps into, a plain box.
-         Inertial: mass and how hard it is to spin, measured by Clearpath.
-         Gazebo needs both, RViz ignores them. -->
+         Inertial: mass and how hard it is to spin. Gazebo needs both, RViz
+         ignores them. -->
     <collision>
-      <origin xyz="0 0 ${body_height / 2}"/>
+      <origin xyz="${body_x} 0 ${body_height / 2}"/>
       <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
     </collision>
+    <!-- 21 kg body + 4 x 1 kg wheels = 25 kg, about what a sidewalk delivery
+         robot of this size weighs. The weight sits low (batteries in the
+         chassis), so the centre of mass is 20 cm up. Spin resistance is that
+         of a solid box: mass / 12 x (side1^2 + side2^2). -->
     <inertial>
-      <origin xyz="0.012 0.002 0.067"/>
-      <mass value="16.523"/>
-      <inertia ixx="0.3136" ixy="-0.0008" ixz="0.0164" iyy="0.3922" iyz="-0.0009" izz="0.4485"/>
+      <origin xyz="${body_x} 0 0.2"/>
+      <mass value="${body_mass}"/>
+      <inertia ixx="${body_mass / 12 * (body_width**2 + body_height**2)}" ixy="0" ixz="0"
+               iyy="${body_mass / 12 * (body_length**2 + body_height**2)}" iyz="0"
+               izz="${body_mass / 12 * (body_length**2 + body_width**2)}"/>
     </inertial>
   </link>
-  <!-- Painted plastic body, glossy yellow fenders. -->
-  <xacro:looks link="base_link" rgb="0.2 0.2 0.21" metalness="0.0" roughness="0.5"/>
 
-  <!-- Clearpath's two yellow fenders: the front one, and the same piece
-       turned around for the back. Own link so they get their own paint. -->
-  <link name="fenders">
+  <!-- The body is an empty shell, and Gazebo does not draw the inside of a
+       shell, so you would see straight through the front window. A dark box
+       inside makes the window look like dark glass. Own link so it gets its
+       own paint. -->
+  <link name="cabin">
     <visual>
-      <geometry><mesh filename="${meshes}/jackal-fender.stl"/></geometry>
-      <material name="yellow"/>
-    </visual>
-    <visual>
-      <origin rpy="0 0 ${pi}"/>
-      <geometry><mesh filename="${meshes}/jackal-fender.stl"/></geometry>
-      <material name="yellow"/>
+      <origin xyz="-0.03 0 ${0.38 - ground_clearance}"/>
+      <geometry><box size="0.46 0.34 0.36"/></geometry>
+      <material name="black"/>
     </visual>
   </link>
-  <joint name="fenders_joint" type="fixed">
+  <joint name="cabin_joint" type="fixed">
     <parent link="base_link"/>
-    <child link="fenders"/>
+    <child link="cabin"/>
   </joint>
-  <xacro:looks link="fenders" rgb="0.9 0.72 0.05" metalness="0.0" roughness="0.25"/>
+  <xacro:looks link="cabin" rgb="0.01 0.01 0.012" metalness="0.0" roughness="0.9"/>
 
-  <!-- One wheel. Called 4 times below instead of copy-pasting. -->
+  <!-- Underglow: two thin cyan strips under the body sides. "Emissive" means
+       the surface gives off its own light colour, so it looks lit even in the
+       dark. It does not light up anything else: the weak lamps below do that. -->
+  <link name="underglow">
+    <visual>
+      <origin xyz="0 0.19 ${0.075 - ground_clearance}"/>
+      <geometry><box size="0.5 0.012 0.008"/></geometry>
+      <material name="cyan"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.19 ${0.075 - ground_clearance}"/>
+      <geometry><box size="0.5 0.012 0.008"/></geometry>
+      <material name="cyan"/>
+    </visual>
+  </link>
+  <joint name="underglow_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="underglow"/>
+  </joint>
+  <gazebo reference="underglow">
+    <visual>
+      <material>
+        <ambient>${led} 1</ambient>
+        <diffuse>${led} 1</diffuse>
+        <emissive>${led} 1</emissive>
+      </material>
+    </visual>
+  </gazebo>
+
+  <!-- One weak cyan lamp near the floor. They fade out within 0.9 m, so only
+       the floor under the car glows. -->
+  <xacro:macro name="glow_lamp" params="name x y">
+    <gazebo reference="base_link">
+      <light name="${name}" type="point">
+        <pose>${x} ${y} ${0.06 - ground_clearance} 0 0 0</pose>
+        <diffuse>${led} 1</diffuse>
+        <specular>0 0 0 1</specular>
+        <attenuation><range>0.9</range><constant>0.2</constant><linear>1.2</linear><quadratic>3.0</quadratic></attenuation>
+        <cast_shadows>false</cast_shadows>
+      </light>
+    </gazebo>
+  </xacro:macro>
+  <xacro:glow_lamp name="glow_front_left" x="0.2" y="0.15"/>
+  <xacro:glow_lamp name="glow_front_right" x="0.2" y="-0.15"/>
+  <xacro:glow_lamp name="glow_rear_left" x="-0.2" y="0.15"/>
+  <xacro:glow_lamp name="glow_rear_right" x="-0.2" y="-0.15"/>
+  <xacro:glow_lamp name="glow_middle" x="0" y="0"/>
+
+  <!-- One wheel. Called 4 times below instead of copy-pasting. Each wheel has
+       its own mesh, centred on its axle, so it spins with the joint. -->
   <xacro:macro name="wheel" params="name x y">
     <link name="${name}_wheel">
-      <!-- A cylinder stands on z. Roll it 90 degrees so its axle points along y. -->
       <visual>
-        <origin rpy="${pi / 2} 0 0"/>
-        <geometry><mesh filename="${meshes}/jackal-wheel.stl"/></geometry>
-        <material name="black"/>
+        <origin rpy="${y_up}"/>
+        <geometry><mesh filename="${meshes}/zeery_wheel_${name}.glb"/></geometry>
       </visual>
+      <!-- A cylinder stands on z. Roll it 90 degrees so its axle points along y. -->
       <collision>
         <origin rpy="${pi / 2} 0 0"/>
         <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
       </collision>
+      <!-- Spin resistance of a solid cylinder: mass x radius^2 / 2 around
+           the axle, mass x (3 radius^2 + width^2) / 12 across it. -->
       <inertial>
         <mass value="${wheel_mass}"/>
-        <inertia ixx="0.0013" ixy="0" ixz="0" iyy="0.0024" iyz="0" izz="0.0013"/>
+        <inertia ixx="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" ixy="0" ixz="0"
+                 iyy="${wheel_mass * wheel_radius**2 / 2}" iyz="0"
+                 izz="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}"/>
       </inertial>
     </link>
     <!-- "continuous" means it can spin without limit, like a real wheel. -->
@@ -131,12 +199,12 @@
       <origin xyz="${x} ${y} ${wheel_z}"/>
       <axis xyz="0 1 0"/>
     </joint>
-    <xacro:looks link="${name}_wheel" rgb="0.06 0.06 0.06" metalness="0.0" roughness="0.95"/>
     <!-- Grip. fdir1 points along the axle (the collision cylinder's own z),
-         so mu1 is the sideways grip and mu2 the rolling grip. Low sideways
+         so mu1 is the sideways grip and mu2 the rolling grip. Lower sideways
          grip lets the wheels slide in a tank turn instead of fighting it.
-         Measured with turn_check.py: sideways 1.0, 0.5 and 0.3 all turn
-         without hopping; 0.3 drew the cleanest square. -->
+         Measured with turn_check.py: sideways 1.0 cannot turn at all (the
+         axles are further apart than the wheels), 0.3 spins around a point
+         20 cm behind the middle, 0.8 spins in place (drift under 4 cm). -->
     <gazebo reference="${name}_wheel">
       <mu1>${wheel_mu_side}</mu1>
       <mu2>${wheel_mu_roll}</mu2>
@@ -205,10 +273,10 @@
 
   <!-- Sensor mounts. "fixed" joints never move: the sensors are bolted on. -->
 
-  <!-- Lidar: Clearpath's Hokuyo UST-10 shape on the front mount point
-       (12 cm ahead of the middle, on the top). lidar_link is the height of
-       the laser, 4.74 cm above the bracket. NEW compared with the real car,
-       which had no lidar. -->
+  <!-- Lidar: Clearpath's Hokuyo UST-10 shape in the middle of the roof.
+       Grey metal body, glossy black window. lidar_link is the height of the
+       laser, 4.74 cm above the roof. NEW compared with the real car, which
+       had no lidar. -->
   <link name="lidar_mount">
     <visual>
       <geometry><mesh filename="${meshes}/hokuyo_ust10.stl"/></geometry>
@@ -218,20 +286,27 @@
   <joint name="lidar_mount_joint" type="fixed">
     <parent link="base_link"/>
     <child link="lidar_mount"/>
-    <origin xyz="0.12 0 ${body_height}"/>
+    <origin xyz="0 0 ${roof_z}"/>
   </joint>
-  <xacro:looks link="lidar_mount" rgb="0.15 0.15 0.16" metalness="0.4" roughness="0.4"/>
-  <link name="lidar_link"/>
+  <xacro:looks link="lidar_mount" rgb="0.22 0.22 0.23" metalness="0.6" roughness="0.35"/>
+  <link name="lidar_link">
+    <visual>
+      <geometry><cylinder radius="0.0228" length="0.029"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
   <joint name="lidar_joint" type="fixed">
     <parent link="lidar_mount"/>
     <child link="lidar_link"/>
     <origin xyz="0 0 0.0474"/>
   </joint>
+  <xacro:looks link="lidar_link" rgb="0.02 0.02 0.025" metalness="0.0" roughness="0.08"/>
   <!--
     The lidar itself. It spins a laser beam once around and measures how far
     away the walls are in each direction: 360 distances, 10 times a second.
     gpu_lidar = Gazebo draws the scan on the graphics card. Range 0.12-8 m is
-    like a cheap RPLidar A1. gz_frame_id names the frame the scan is drawn
+    like a cheap RPLidar A1. The beam is flat and 5 cm above the roof, so it
+    never hits the car itself. gz_frame_id names the frame the scan is drawn
     from in RViz.
   -->
   <gazebo reference="lidar_link">
@@ -258,21 +333,16 @@
     </sensor>
   </gazebo>
 
-  <!-- Camera: Clearpath's FLIR Blackfly shape, on the top at the front,
-       looking forward. It stays below the lidar beam. camera_link is the lens. -->
-  <link name="camera_link">
-    <visual>
-      <origin xyz="-0.027 0 0"/>
-      <geometry><mesh filename="${meshes}/flir_blackfly.stl"/></geometry>
-      <material name="black"/>
-    </visual>
-  </link>
+  <!-- Camera: behind the front window, 48 cm above the floor, looking
+       forward. No shape of its own: it hides inside the body. camera_link is
+       the lens. The window is closer than the 5 cm "near clip" (nothing
+       nearer is drawn), so the camera sees through it. -->
+  <link name="camera_link"/>
   <joint name="camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="camera_link"/>
-    <origin xyz="0.227 0 ${body_height + 0.015}"/>
+    <origin xyz="0.24 0 ${0.48 - ground_clearance}"/>
   </joint>
-  <xacro:looks link="camera_link" rgb="0.08 0.08 0.08" metalness="0.3" roughness="0.35"/>
   <!-- The camera: 640 x 480 pictures, 15 a second, 80 degree view.
        Kept small so the graphics card keeps up with the lidar at the same time. -->
   <gazebo reference="camera_link">

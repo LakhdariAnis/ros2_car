@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 <!-- Desktop laser cutter, 0.52 x 0.86 m, 0.31 m tall. The model origin is the
-     middle of its foot print on the floor. "VLS-2.30" by Mhanif81, CC BY 4.0. -->
+     middle of its foot print on the floor. "VLS-2.30" by Mhanif81, CC BY 4.0.
+     The .glb had its edge lines removed: Gazebo reads lines as triangles,
+     gets junk corners and crashes the window when the mouse is over it. -->
 <sdf version="1.9">
   <model name="laser_cutter">
     <static>true</static>
