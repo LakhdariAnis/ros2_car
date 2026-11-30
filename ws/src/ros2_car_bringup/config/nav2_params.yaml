@@ -39,7 +39,7 @@ planner_server:
     costmap_update_timeout: 1.0
     GridBased:
       # NavFn: floods the map from the goal outwards, like water, then walks
-      # the path downhill from the car. Cheap and good enough for one room.
+      # the path downhill from the car. Cheap and good enough for one garage.
       plugin: "nav2_navfn_planner::NavfnPlanner"
       # If the exact goal is blocked, accept a spot up to this far (m) from it.
       # Small on purpose: a goal clicked inside a wall must fail, not drive to
@@ -74,12 +74,14 @@ controller_server:
     # --- Goal tolerance (Anis tunes) ---
     # "Arrived" = within xy metres of the spot and within yaw radians of the
     # direction. Smaller = more exact but the car fiddles longer at the end.
-    # 0.1 m / 0.3 rad (about 17 degrees). Nav2 default is 0.25 / 0.25.
+    # 0.1 m / 0.15 rad (about 9 degrees). Nav2 default is 0.25 / 0.25.
+    # With 0.3 rad the car stopped about 15 degrees off every time, because
+    # it quits turning as soon as it is inside the tolerance.
     general_goal_checker:
       stateful: True
       plugin: "nav2_controller::SimpleGoalChecker"
       xy_goal_tolerance: 0.1
-      yaw_goal_tolerance: 0.3
+      yaw_goal_tolerance: 0.15
 
     # MPPI: every cycle it imagines 2000 short drives with random steering,
     # scores each one (stays on path? hits nothing? faces the goal?) and sends
@@ -90,17 +92,20 @@ controller_server:
       time_steps: 56
       model_dt: 0.05
       batch_size: 2000
-      ax_max: 3.0
-      ax_min: -3.0
+      # How fast the speed may change (m/s and rad/s per second). Forward and
+      # turning use the Gazebo drive's own limits (ros2_car.urdf.xacro), so the
+      # imagined drives match what the car can really do.
+      ax_max: 1.0
+      ax_min: -1.0
       ay_max: 3.0
       ay_min: -3.0
-      az_max: 3.5
+      az_max: 3.0
       vx_std: 0.2
       vy_std: 0.2
       wz_std: 0.4
       # --- Speed (Anis tunes) ---
       # Top speed forward / backward (m/s) and turning (rad/s). The Gazebo
-      # drive accepts up to 0.5 m/s and 3.0 rad/s (ros2_car.urdf.xacro);
+      # drive accepts up to 1.0 m/s and 2.0 rad/s (ros2_car.urdf.xacro);
       # asking for more than that does nothing. Faster = overshoots corners.
       vx_max: 0.3
       vx_min: -0.15
@@ -221,7 +226,7 @@ local_costmap:
         inflation_radius: 0.5
       always_send_full_costmap: True
 
-# Whole room, from the saved map plus the live lidar. The planner uses it.
+# Whole garage, from the saved map plus the live lidar. The planner uses it.
 global_costmap:
   global_costmap:
     ros__parameters:
@@ -235,7 +240,7 @@ global_costmap:
       resolution: 0.05
       track_unknown_space: true
       plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
-      # The saved map (walls, boxes from step 202).
+      # The saved map (walls and furniture of the garage, step 202c).
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True

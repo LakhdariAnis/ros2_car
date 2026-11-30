@@ -1,6 +1,7 @@
 """Start the simulation, load the saved map and find the car on it.
 
 Same arguments as sim.launch.py: gui:=false hides Gazebo, rviz:=false hides RViz.
+world:=garage map:=garage opens the garage and its map (default: the old room).
 After it starts, click "2D Pose Estimate" in RViz and drag at the car's real
 position and direction. Until you do, AMCL does not know where the car is.
 """
@@ -11,14 +12,14 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
     bringup = get_package_share_directory('ros2_car_bringup')
     amcl_params = os.path.join(bringup, 'config', 'amcl_params.yaml')
-    map_yaml = os.path.join(bringup, 'maps', 'room.yaml')
+    map_yaml = PathJoinSubstitution([bringup, 'maps', [LaunchConfiguration('map'), '.yaml']])
     rviz_config = os.path.join(bringup, 'rviz', 'localization.rviz')
     sim_time = {'use_sim_time': True}
 
@@ -27,12 +28,15 @@ def generate_launch_description():
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true',
                               description='false = no RViz window'),
+        DeclareLaunchArgument('world', default_value='room',
+                              description='world file name in worlds/, without .sdf'),
+        DeclareLaunchArgument('map', default_value='room',
+                              description='map file name in maps/, without .yaml; must match world'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'sim.launch.py')),
-            # The saved map is of the room, so open the room world too.
-            launch_arguments={'world': 'room',
+            launch_arguments={'world': LaunchConfiguration('world'),
                               'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
-        # map_server: reads room.yaml/room.pgm and publishes it on /map.
+        # map_server: reads the map .yaml/.pgm and publishes it on /map.
         Node(package='nav2_map_server', executable='map_server', name='map_server',
              parameters=[amcl_params, sim_time, {'yaml_filename': map_yaml}]),
         # amcl: compares /scan with /map, publishes the map -> odom transform.
