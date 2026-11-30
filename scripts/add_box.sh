@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Drops a new 0.6 m box into the running garage world. It is not on the saved
+# Drops a new box (0.6 x 0.6 m, 1.0 m tall) into the running garage world. It is
+# taller than the lidar beam (~0.62 m up), or the lidar would not see it. Not on the saved
 # map, so the lidar has to find it and Nav2 has to drive round it.
 # Usage: ./scripts/add_box.sh            box at obstacle_spot from worlds/garage.yaml
 #        ./scripts/add_box.sh X Y        box at X, Y (metres, world frame)
@@ -17,7 +18,7 @@ else
   echo "Usage: $0 [X Y]" >&2; exit 1
 fi
 name="box_$(date +%s)"
-sdf="<sdf version='1.9'><model name='$name'><static>true</static><pose>$x $y 0.3 0 0 0</pose><link name='l'><collision name='c'><geometry><box><size>0.6 0.6 0.6</size></box></geometry></collision><visual name='v'><geometry><box><size>0.6 0.6 0.6</size></box></geometry><material><ambient>0.9 0.4 0.1 1</ambient><diffuse>0.9 0.4 0.1 1</diffuse></material></visual></link></model></sdf>"
+sdf="<sdf version='1.9'><model name='$name'><static>true</static><pose>$x $y 0.5 0 0 0</pose><link name='l'><collision name='c'><geometry><box><size>0.6 0.6 1.0</size></box></geometry></collision><visual name='v'><geometry><box><size>0.6 0.6 1.0</size></box></geometry><material><ambient>0.9 0.4 0.1 1</ambient><diffuse>0.9 0.4 0.1 1</diffuse></material></visual></link></model></sdf>"
 # The sdf goes in as an argument, so no quote has to survive two shells.
 ./run.sh bash -c '
 if gz service -s /world/garage/create --reqtype gz.msgs.EntityFactory --reptype gz.msgs.Boolean \
