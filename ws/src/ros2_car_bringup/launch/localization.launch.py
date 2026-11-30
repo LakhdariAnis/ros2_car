@@ -1,7 +1,7 @@
 """Start the simulation, load the saved map and find the car on it.
 
 Same arguments as sim.launch.py: gui:=false hides Gazebo, rviz:=false hides RViz.
-world:=garage map:=garage opens the garage and its map (default: the old room).
+The default world and map are the garage (steps 202b and 202c).
 After it starts, click "2D Pose Estimate" in RViz and drag at the car's real
 position and direction. Until you do, AMCL does not know where the car is.
 """
@@ -28,9 +28,9 @@ def generate_launch_description():
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true',
                               description='false = no RViz window'),
-        DeclareLaunchArgument('world', default_value='room',
+        DeclareLaunchArgument('world', default_value='garage',
                               description='world file name in worlds/, without .sdf'),
-        DeclareLaunchArgument('map', default_value='room',
+        DeclareLaunchArgument('map', default_value='garage',
                               description='map file name in maps/, without .yaml; must match world'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'sim.launch.py')),
