@@ -192,10 +192,12 @@ local_costmap:
       resolution: 0.05
       # --- Robot radius (Anis tunes) ---
       # The car is treated as a circle this big (m). Measured from the model:
-      # 0.508 x 0.430 m with bumpers and wheels, so the far corner is
-      # sqrt(0.254^2 + 0.215^2) = 0.33 m from the centre.
+      # 0.66 m long (wheel to wheel, front to back) and 0.504 m wide (outer
+      # wheel faces), so the far wheel corner is
+      # sqrt(0.33^2 + 0.252^2) = 0.415 m from the centre. 0.42 m covers it,
+      # so the car can also turn on the spot without touching anything.
       # Bigger = safer but fat, may not fit between boxes. Smaller = scrapes.
-      robot_radius: 0.34
+      robot_radius: 0.42
       plugins: ["obstacle_layer", "inflation_layer"]
       obstacle_layer:
         plugin: "nav2_costmap_2d::ObstacleLayer"
@@ -216,7 +218,7 @@ local_costmap:
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
-        inflation_radius: 0.35
+        inflation_radius: 0.5
       always_send_full_costmap: True
 
 # Whole room, from the saved map plus the live lidar. The planner uses it.
@@ -229,7 +231,7 @@ global_costmap:
       global_frame: map
       robot_base_frame: base_link
       # Same value as local_costmap.robot_radius; change both together.
-      robot_radius: 0.34
+      robot_radius: 0.42
       resolution: 0.05
       track_unknown_space: true
       plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
@@ -255,7 +257,7 @@ global_costmap:
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
-        inflation_radius: 0.35
+        inflation_radius: 0.5
       always_send_full_costmap: True
 
 # Recoveries the brain runs when the car is stuck: turn on the spot, back up,
