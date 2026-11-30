@@ -11,7 +11,7 @@ Desk: by Roselle Carmen, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fue
 drill_press: by jake.martinez, Sketchfab, https://sketchfab.com/3d-models/c89d0f20cb9e421c94606540df665d82, CC BY 4.0
 Euro_pallet_w_stacked_boxes: by Juan Francisco Rascón Crespo, Gazebo Fuel, https://app.gazebosim.org/jfrascon/fuel/models/Euro_pallet_w_stacked_boxes, CC BY 4.0
 Fire_Extinguisher: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Fire%20Extinguisher, CC BY 4.0
-laser_cutter: by Mhanif81, Sketchfab, https://sketchfab.com/3d-models/ca28b8168acb4716993c021965088a93, CC BY 4.0
+laser_cutter: by Mhanif81, Sketchfab, https://sketchfab.com/3d-models/ca28b8168acb4716993c021965088a93, CC BY 4.0, edge lines removed
 MetalCabinet: by Wan Yi Seow, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/MetalCabinet, CC BY 4.0
 monstera: by ChubbyPanda, Sketchfab, https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629, CC BY 4.0
 Packing_Station: by Cole Biesemeyer, Gazebo Fuel, https://app.gazebosim.org/OpenRobotics/fuel/models/Packing_Station, CC BY 4.0
@@ -39,3 +39,6 @@ tv: by dark-minaz, Sketchfab, https://sketchfab.com/3d-models/ad875d901adb453091
 tv_stand: by maxsbond.work, Sketchfab, https://sketchfab.com/3d-models/1fd5aaf7ede3441986d193403aa36893, CC BY 4.0
 office_desk: by JinhongJeong, Sketchfab, https://sketchfab.com/3d-models/f63cfecaf29244a286a39c7180aa1329, CC BY-NC 4.0 (non-commercial use only)
 garden_chair: by kuuttisiitonen, Sketchfab, https://sketchfab.com/3d-models/68089dce5fa1461981d690f1cfd657fa, CC BY 4.0
+
+The simulated car (meshes/zeery_*.glb), not a static world model:
+ZEERY Autonomous Delivery Robot: by eltayerkebulan, Sketchfab, https://sketchfab.com/3d-models/zeery-autonomous-delivery-robot-351bfef8e7f6496ea78a72f0b45e1d12, CC BY 4.0; lettering and the second robot removed, recoloured slate blue, wheels split off by scripts/build_car_mesh.py. The car is a simulation built with this model; there is no real ZEERY robot in this project.
