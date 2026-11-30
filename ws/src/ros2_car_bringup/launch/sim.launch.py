@@ -7,7 +7,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess
-from launch.conditions import IfCondition, UnlessCondition
+from launch.conditions import IfCondition
 from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -35,12 +35,12 @@ def generate_launch_description():
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='false',
                               description='true = also open RViz with the sensor view'),
-        # -r starts the simulation running. With the window, one program does both
-        # jobs; with gui:=false, -s runs only the simulation "server".
-        ExecuteProcess(cmd=['gz', 'sim', '-r', world], output='screen',
-                       condition=IfCondition(gui)),
-        ExecuteProcess(cmd=['gz', 'sim', '-r', '-s', world], output='screen',
-                       condition=UnlessCondition(gui)),
+        # -r starts the simulation running; -s runs only the simulation "server".
+        ExecuteProcess(cmd=['gz', 'sim', '-r', '-s', world], output='screen'),
+        # The window (-g) is a separate program, so if it crashes the simulation
+        # keeps running.
+        ExecuteProcess(cmd=['gz', 'sim', '-g'],
+                       output='screen', condition=IfCondition(gui)),
         # Gazebo and ROS 2 speak different languages (gz.msgs vs ROS messages).
         # The bridge translates, one topic per line of bridge.yaml.
         Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen',
