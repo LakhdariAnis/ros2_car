@@ -39,7 +39,7 @@ class TurnCheck(Node):
     def __init__(self):
         super().__init__('turn_check', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.odom_topic = self.declare_parameter('odom_topic', '/odometry/filtered').value
-        side = self.declare_parameter('side', 1.5).value  # m, fits the old 4 m wide room
+        side = self.declare_parameter('side', 1.0).value  # m, misses the tool cart south of the garage start
         laps = self.declare_parameter('laps', 1).value
         self.spin = self.declare_parameter('spin', True).value
         self.v = self.declare_parameter('speed', 0.5).value  # m/s
