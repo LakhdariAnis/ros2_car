@@ -49,14 +49,14 @@ Visualization Manager:
       Line Style: Lines
       Topic:
         Value: /plan
-    # The short drive the controller picked for the next seconds (blue).
+    # The short drive the controller (MPPI) picked for the next seconds (blue).
     - Class: rviz_default_plugins/Path
       Name: Local Plan
       Enabled: true
       Color: 0; 100; 255
       Line Style: Lines
       Topic:
-        Value: /local_plan
+        Value: /optimal_trajectory
     # The guesses of AMCL: each arrow is one possible position and direction.
     - Class: rviz_default_plugins/PoseArray
       Name: Particle cloud
