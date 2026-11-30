@@ -53,11 +53,11 @@ def generate_launch_description():
                           'use_sim_time': True}]),
         # Reads the model from /robot_description and spawns it in the world.
         # The world name inside the .sdf must match its file name.
-        # z = 0.08 drops it 1.5 cm so it settles on the floor (base_link is
-        # 0.0655 m above the wheel bottoms).
+        # z = 0.075 drops it 1.5 cm so it settles on the floor (base_link is
+        # 0.059 m above the wheel bottoms).
         Node(package='ros_gz_sim', executable='create', output='screen',
              arguments=['-world', world_name, '-name', 'ros2_car',
-                        '-topic', 'robot_description', '-z', '0.08']),
+                        '-topic', 'robot_description', '-z', '0.075']),
         # EKF: blends wheels (/odom) and IMU into /odometry/filtered and the
         # odom -> base_link transform. See config/ekf.yaml.
         Node(package='robot_localization', executable='ekf_node', name='ekf_filter_node',
