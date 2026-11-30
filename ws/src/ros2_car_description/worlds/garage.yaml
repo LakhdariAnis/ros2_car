@@ -22,11 +22,11 @@ lookalike:
   bay_1: {x: -6.3, y: 1.5, yaw: 3.1416}
   bay_2: {x: -6.3, y: -3.0, yaw: 3.1416}
 
-# Scenario 5: wall spots for 15 cm ArUco markers at camera height (z = 0.265 m).
+# Scenario 5: wall spots for 15 cm ArUco markers at camera height (z = 0.48 m).
 # yaw is the direction the marker faces. Spots 1 and 2 tell the two bays apart.
 markers:
   size: 0.15
-  z: 0.265
+  z: 0.48
   spots:
     1: {x: -7.995, y: 1.5, yaw: 0.0}        # back wall of bay 1, under the table
     2: {x: -7.995, y: -3.0, yaw: 0.0}       # back wall of bay 2, under the table
