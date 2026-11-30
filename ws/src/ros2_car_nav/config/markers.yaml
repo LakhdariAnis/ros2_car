@@ -1,0 +1,14 @@
+# Where each ArUco marker hangs in the garage world (simulation).
+# Dictionary DICT_4X4_50, like the old car. Same spots as markers: in
+# ros2_car_description/worlds/garage.yaml. The map frame equals the world frame.
+# x, y in metres; yaw is the direction the marker faces (0 = +x, 1.5708 = +y);
+# z is the height of the marker centre; size is the black square's side.
+size: 0.15
+z: 0.48
+markers:
+  1: {x: -7.995, y: 1.5, yaw: 0.0}        # back wall of bay 1, under the table
+  2: {x: -7.995, y: -3.0, yaw: 0.0}       # back wall of bay 2, under the table
+  3: {x: 2.92, y: 1.0, yaw: 3.1416}       # office wall, workshop side, by the door
+  4: {x: 7.995, y: 3.7, yaw: 3.1416}      # office east wall, between sofa and desk
+  5: {x: 3.0, y: -5.995, yaw: 1.5708}     # south wall, left of the pallet rack
+  6: {x: 1.8, y: 5.995, yaw: -1.5708}     # north wall, right of the metal cabinet
