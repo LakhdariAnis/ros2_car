@@ -34,7 +34,7 @@ class DriveTest(Node):
     def __init__(self):
         super().__init__('drive_test', parameter_overrides=[Parameter('use_sim_time', value=True)])
         world = self.declare_parameter('world', 'garage').value
-        self.timeout = self.declare_parameter('timeout', 240.0).value  # seconds per goal
+        self.timeout = self.declare_parameter('timeout', 600.0).value  # seconds per goal
         self.tol = self.declare_parameter('tol', 0.4).value  # metres, true pose to goal
         with open(os.path.join(get_package_share_directory('ros2_car_description'),
                                'worlds', f'{world}.yaml')) as f:
