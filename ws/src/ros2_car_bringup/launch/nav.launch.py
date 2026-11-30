@@ -2,7 +2,8 @@
 
 Same arguments as sim.launch.py: gui:=false hides Gazebo, rviz:=false hides RViz.
 After it starts: click "2D Pose Estimate" in RViz at the car's real spot, then
-"Nav2 Goal" at the spot you want. Without a terminal:
+"Nav2 Goal" at the spot you want. It opens the garage (step 202b) and its
+saved map (step 202c); the car starts at the map origin, facing +x. Without a terminal:
   ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
     "{pose: {header: {frame_id: map}, pose: {position: {x: 1.0, y: 0.0}, orientation: {w: 1.0}}}}"
 """
@@ -28,10 +29,11 @@ def generate_launch_description():
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true',
                               description='false = no RViz window'),
-        # Gazebo + map_server + amcl, from step 203.
+        # Gazebo + map_server + amcl, from step 203, in the garage.
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'localization.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
+            launch_arguments={'world': 'garage', 'map': 'garage',
+                              'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
         # Planner: draws the route on the global costmap (whole map).
         Node(package='nav2_planner', executable='planner_server', name='planner_server',
              output='screen', parameters=[params, sim_time]),
