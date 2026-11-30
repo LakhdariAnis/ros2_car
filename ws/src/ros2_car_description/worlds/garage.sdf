@@ -286,11 +286,11 @@
         </visual>
       </link>
     </model>
-    <!-- ArUco marker spots (part 7): 15 cm placeholders at camera height (0.265 m).
+    <!-- ArUco marker spots (part 7): 15 cm placeholders at camera height (0.48 m).
          Step 207 swaps them for real markers. 1 and 2 tell the twin printer bays apart. -->
     <model name="marker_spot_1">
       <static>true</static>
-      <pose>-7.995 1.5 0.265 0 0 0.0000</pose>
+      <pose>-7.995 1.5 0.48 0 0 0.0000</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
@@ -303,7 +303,7 @@
     </model>
     <model name="marker_spot_2">
       <static>true</static>
-      <pose>-7.995 -3 0.265 0 0 0.0000</pose>
+      <pose>-7.995 -3 0.48 0 0 0.0000</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
@@ -316,7 +316,7 @@
     </model>
     <model name="marker_spot_3">
       <static>true</static>
-      <pose>2.92 1 0.265 0 0 3.1416</pose>
+      <pose>2.92 1 0.48 0 0 3.1416</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
@@ -329,7 +329,7 @@
     </model>
     <model name="marker_spot_4">
       <static>true</static>
-      <pose>7.995 3.7 0.265 0 0 3.1416</pose>
+      <pose>7.995 3.7 0.48 0 0 3.1416</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
@@ -342,7 +342,7 @@
     </model>
     <model name="marker_spot_5">
       <static>true</static>
-      <pose>3 -5.995 0.265 0 0 1.5708</pose>
+      <pose>3 -5.995 0.48 0 0 1.5708</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
@@ -355,7 +355,7 @@
     </model>
     <model name="marker_spot_6">
       <static>true</static>
-      <pose>1.8 5.995 0.265 0 0 -1.5708</pose>
+      <pose>1.8 5.995 0.48 0 0 -1.5708</pose>
       <link name="link">
         <visual name="square">
           <pose>0.002 0 0 0 0 0</pose>
