@@ -43,9 +43,18 @@
        than two thin wheels would. Measured: command a full turn, compare the
        wheel count with Gazebo's true pose (turn_check.py), scale until equal. -->
   <xacro:property name="drive_separation" value="0.504"/>
-  <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning. -->
-  <xacro:property name="max_linear" value="1.0"/>
-  <xacro:property name="max_angular" value="2.0"/>
+  <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning.
+       Chosen by eye in step 205b, not measured from a real vehicle: 2.0 rad/s
+       spun like an office chair and the wheels slid. 1.0 rad/s = a full
+       circle in about 6 s; 0.5 m/s = walking pace. -->
+  <xacro:property name="max_linear" value="0.5"/>
+  <xacro:property name="max_angular" value="1.0"/>
+  <!-- How fast the speed may change (m/s^2 straight, rad/s^2 turning), so the
+       car eases in and out instead of jumping. Also chosen by eye in 205b:
+       0.5 m/s^2 reaches walking pace in 1 s. Nav2 (nav2_params.yaml) uses
+       the same numbers. -->
+  <xacro:property name="max_linear_accel" value="0.5"/>
+  <xacro:property name="max_angular_accel" value="1.0"/>
   <!-- Cyan of the LEDs and the underglow (red green blue, 0 to 1). -->
   <xacro:property name="led" value="0.18 0.77 0.9"/>
   <!-- glTF files (.glb) are "Y-up": their up is y, ours is z. Roll 90 degrees
@@ -243,10 +252,10 @@
       <max_angular_velocity>${max_angular}</max_angular_velocity>
       <min_angular_velocity>${-max_angular}</min_angular_velocity>
       <!-- Speed-up limits (m/s^2, rad/s^2), so a key press does not jerk the car. -->
-      <max_linear_acceleration>1.0</max_linear_acceleration>
-      <min_linear_acceleration>-1.0</min_linear_acceleration>
-      <max_angular_acceleration>3.0</max_angular_acceleration>
-      <min_angular_acceleration>-3.0</min_angular_acceleration>
+      <max_linear_acceleration>${max_linear_accel}</max_linear_acceleration>
+      <min_linear_acceleration>${-max_linear_accel}</min_linear_acceleration>
+      <max_angular_acceleration>${max_angular_accel}</max_angular_acceleration>
+      <min_angular_acceleration>${-max_angular_accel}</min_angular_acceleration>
       <topic>/cmd_vel</topic>
       <odom_topic>/odom</odom_topic>
       <tf_topic>/wheel_odom/tf</tf_topic>
