@@ -19,4 +19,7 @@ setup(
     maintainer_email='lakhdarianis8@gmail.com',
     description='Marker map and navigation helpers for the simulated car.',
     license='MIT',
+    entry_points={
+        'console_scripts': ['aruco_relocalize = ros2_car_nav.aruco_relocalize:main'],
+    },
 )
