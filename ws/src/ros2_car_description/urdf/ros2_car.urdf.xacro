@@ -212,6 +212,11 @@
       <child link="${name}_wheel"/>
       <origin xyz="${x} ${y} ${wheel_z}"/>
       <axis xyz="0 1 0"/>
+      <!-- Motor strength: at most 8 Nm per wheel, so the car cannot shove
+           walls and boxes with endless force. Step 205b measured that a turn
+           in place needs about 5 Nm (all 4 tyres scrub sideways); under that
+           the car cannot turn at all. 8 Nm leaves room. -->
+      <limit effort="8.0" velocity="100"/>
     </joint>
     <!-- Grip. fdir1 points along the axle (the collision cylinder's own z),
          so mu1 is the sideways grip and mu2 the rolling grip. Lower sideways
