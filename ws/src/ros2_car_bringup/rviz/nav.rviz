@@ -58,12 +58,19 @@ Visualization Manager:
       Topic:
         Value: /optimal_trajectory
     # The guesses of AMCL: each arrow is one possible position and direction.
-    - Class: rviz_default_plugins/PoseArray
+    - Class: nav2_rviz_plugins/ParticleCloud
       Name: Particle cloud
       Enabled: true
       Topic:
         Value: /particle_cloud
         Reliability Policy: Best Effort
+    # Scenario title and status line (scenario_title.py). Empty outside scenarios.
+    - Class: rviz_default_plugins/Marker
+      Name: Scenario title
+      Enabled: true
+      Topic:
+        Value: /scenario_title
+        Durability Policy: Transient Local
     - Class: rviz_default_plugins/RobotModel
       Name: RobotModel
       Enabled: true

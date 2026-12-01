@@ -16,6 +16,13 @@ Visualization Manager:
       Topic:
         Value: /map
         Durability Policy: Transient Local
+    # Scenario title and status line (scenario_title.py). Empty outside scenarios.
+    - Class: rviz_default_plugins/Marker
+      Name: Scenario title
+      Enabled: true
+      Topic:
+        Value: /scenario_title
+        Durability Policy: Transient Local
     - Class: rviz_default_plugins/RobotModel
       Name: RobotModel
       Enabled: true
