@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Send the car to each station of a world through Nav2 and say PASS or FAIL.
 
-Goals come from stations in worlds/<world>.yaml, in the order set by ORDER.
+Goals come from stations in worlds/<world>.yaml, in the order set by ORDER,
+then back to the start, so the next run begins at the same spot. The same
+order every run makes it the demo drive too (step 205c).
 A goal passes when Nav2 says SUCCEEDED and Gazebo's true pose (/ground_truth)
 is within `tol` metres of the goal. It fails when Nav2 aborts, when the goal
 takes longer than `timeout` seconds, or when Nav2 is not running.
@@ -27,7 +29,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 
-ORDER = ['dock', 'desk', 'bench', 'printers']  # far apart, so each drive is a real one
+ORDER = ['dock', 'desk', 'bench', 'printers', 'start']  # far apart, so each drive is a real one
 
 
 class DriveTest(Node):
@@ -38,7 +40,8 @@ class DriveTest(Node):
         self.tol = self.declare_parameter('tol', 0.4).value  # metres, true pose to goal
         with open(os.path.join(get_package_share_directory('ros2_car_description'),
                                'worlds', f'{world}.yaml')) as f:
-            stations = yaml.safe_load(f)['stations']
+            facts = yaml.safe_load(f)
+        stations = {**facts['stations'], 'start': facts['start']}
         self.goals = [(n, stations[n]) for n in ORDER if n in stations]
         self.truth = None
         self.create_subscription(Odometry, '/ground_truth', self.on_truth, 10)

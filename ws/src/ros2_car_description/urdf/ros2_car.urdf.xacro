@@ -43,9 +43,18 @@
        than two thin wheels would. Measured: command a full turn, compare the
        wheel count with Gazebo's true pose (turn_check.py), scale until equal. -->
   <xacro:property name="drive_separation" value="0.504"/>
-  <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning. -->
-  <xacro:property name="max_linear" value="1.0"/>
-  <xacro:property name="max_angular" value="2.0"/>
+  <!-- Top speeds the drive accepts. Tune here: m/s straight, rad/s turning.
+       Chosen by eye in step 205b, not measured from a real vehicle: 2.0 rad/s
+       spun like an office chair and the wheels slid. 1.0 rad/s = a full
+       circle in about 6 s; 0.5 m/s = walking pace. -->
+  <xacro:property name="max_linear" value="0.5"/>
+  <xacro:property name="max_angular" value="1.0"/>
+  <!-- How fast the speed may change (m/s^2 straight, rad/s^2 turning), so the
+       car eases in and out instead of jumping. Also chosen by eye in 205b:
+       0.5 m/s^2 reaches walking pace in 1 s. Nav2 (nav2_params.yaml) uses
+       the same numbers. -->
+  <xacro:property name="max_linear_accel" value="0.5"/>
+  <xacro:property name="max_angular_accel" value="1.0"/>
   <!-- Cyan of the LEDs and the underglow (red green blue, 0 to 1). -->
   <xacro:property name="led" value="0.18 0.77 0.9"/>
   <!-- glTF files (.glb) are "Y-up": their up is y, ours is z. Roll 90 degrees
@@ -54,6 +63,7 @@
 
   <material name="dark_grey"><color rgba="0.2 0.2 0.2 1"/></material>
   <material name="black"><color rgba="0.02 0.02 0.02 1"/></material>
+  <material name="rim_metal"><color rgba="0.16 0.17 0.19 1"/></material>
   <material name="cyan"><color rgba="${led} 1"/></material>
 
   <!--
@@ -95,9 +105,14 @@
     <!-- 21 kg body + 4 x 1 kg wheels = 25 kg, about what a sidewalk delivery
          robot of this size weighs. The weight sits low (batteries in the
          chassis), so the centre of mass is 20 cm up. Spin resistance is that
-         of a solid box: mass / 12 x (side1^2 + side2^2). -->
+         of a solid box: mass / 12 x (side1^2 + side2^2).
+         The centre of mass sits exactly between the axles (x = 0), not under
+         the box centre (body_x). Step 205b measured why: in a turn in place the
+         heavier axle grips and the other slides around it. 1.4 cm towards the
+         back made the car pivot on its rear axle; at x = 0 it spins on its
+         middle. -->
     <inertial>
-      <origin xyz="${body_x} 0 0.2"/>
+      <origin xyz="0 0 0.2"/>
       <mass value="${body_mass}"/>
       <inertia ixx="${body_mass / 12 * (body_width**2 + body_height**2)}" ixy="0" ixz="0"
                iyy="${body_mass / 12 * (body_length**2 + body_height**2)}" iyz="0"
@@ -170,6 +185,19 @@
   <xacro:glow_lamp name="glow_rear_right" x="-0.2" y="-0.15"/>
   <xacro:glow_lamp name="glow_middle" x="0" y="0"/>
 
+  <!-- One rim spoke: a flat bar from the hub outwards, turned "angle" around
+       the axle. Rotating by angle around y moves the bar's x end to
+       (cos, 0, -sin), so its middle sits half a bar out along that line. -->
+  <xacro:property name="spoke_len" value="0.05"/>
+  <xacro:macro name="spoke" params="face_y angle">
+    <visual>
+      <origin xyz="${(0.015 + spoke_len / 2) * cos(angle)} ${face_y} ${-(0.015 + spoke_len / 2) * sin(angle)}"
+              rpy="0 ${angle} 0"/>
+      <geometry><box size="${spoke_len} 0.004 0.013"/></geometry>
+      <material name="rim_metal"/>
+    </visual>
+  </xacro:macro>
+
   <!-- One wheel. Called 4 times below instead of copy-pasting. Each wheel has
        its own mesh, centred on its axle, so it spins with the joint. -->
   <xacro:macro name="wheel" params="name x y">
@@ -177,6 +205,21 @@
       <visual>
         <origin rpy="${y_up}"/>
         <geometry><mesh filename="${meshes}/zeery_wheel_${name}.glb"/></geometry>
+      </visual>
+      <!-- A dark 5-spoke rim and a hub cap on the outer face, only for the
+           eye: the plain tyre looks the same at every angle, so without them
+           the wheel seems not to turn. No collision, so the physics stays the
+           same. -->
+      <xacro:property name="face_y" value="${(wheel_width / 2 + 0.002) * (1 if y > 0 else -1)}"/>
+      <xacro:spoke face_y="${face_y}" angle="0"/>
+      <xacro:spoke face_y="${face_y}" angle="${2 * pi / 5}"/>
+      <xacro:spoke face_y="${face_y}" angle="${4 * pi / 5}"/>
+      <xacro:spoke face_y="${face_y}" angle="${6 * pi / 5}"/>
+      <xacro:spoke face_y="${face_y}" angle="${8 * pi / 5}"/>
+      <visual>
+        <origin xyz="0 ${face_y} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.02" length="0.006"/></geometry>
+        <material name="rim_metal"/>
       </visual>
       <!-- A cylinder stands on z. Roll it 90 degrees so its axle points along y. -->
       <collision>
@@ -198,6 +241,11 @@
       <child link="${name}_wheel"/>
       <origin xyz="${x} ${y} ${wheel_z}"/>
       <axis xyz="0 1 0"/>
+      <!-- Motor strength: at most 8 Nm per wheel, so the car cannot shove
+           walls and boxes with endless force. Step 205b measured that a turn
+           in place needs about 5 Nm (all 4 tyres scrub sideways); under that
+           the car cannot turn at all. 8 Nm leaves room. -->
+      <limit effort="8.0" velocity="100"/>
     </joint>
     <!-- Grip. fdir1 points along the axle (the collision cylinder's own z),
          so mu1 is the sideways grip and mu2 the rolling grip. Lower sideways
@@ -243,10 +291,10 @@
       <max_angular_velocity>${max_angular}</max_angular_velocity>
       <min_angular_velocity>${-max_angular}</min_angular_velocity>
       <!-- Speed-up limits (m/s^2, rad/s^2), so a key press does not jerk the car. -->
-      <max_linear_acceleration>1.0</max_linear_acceleration>
-      <min_linear_acceleration>-1.0</min_linear_acceleration>
-      <max_angular_acceleration>3.0</max_angular_acceleration>
-      <min_angular_acceleration>-3.0</min_angular_acceleration>
+      <max_linear_acceleration>${max_linear_accel}</max_linear_acceleration>
+      <min_linear_acceleration>${-max_linear_accel}</min_linear_acceleration>
+      <max_angular_acceleration>${max_angular_accel}</max_angular_acceleration>
+      <min_angular_acceleration>${-max_angular_accel}</min_angular_acceleration>
       <topic>/cmd_vel</topic>
       <odom_topic>/odom</odom_topic>
       <tf_topic>/wheel_odom/tf</tf_topic>
