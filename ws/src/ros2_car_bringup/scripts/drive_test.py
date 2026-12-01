@@ -42,6 +42,7 @@ class DriveTest(Node):
                                'worlds', f'{world}.yaml')) as f:
             facts = yaml.safe_load(f)
         stations = {**facts['stations'], 'start': facts['start']}
+        self.facts, self.stations = facts, stations
         self.goals = [(n, stations[n]) for n in ORDER if n in stations]
         self.truth = None
         self.create_subscription(Odometry, '/ground_truth', self.on_truth, 10)
@@ -54,7 +55,11 @@ class DriveTest(Node):
     def wait(self, future, deadline):
         while not future.done() and time.time() < deadline:
             rclpy.spin_once(self, timeout_sec=0.1)
+            self.tick()
         return future.done()
+
+    def tick(self):
+        """Called while a goal runs. Subclasses use it, e.g. to drop a box."""
 
     def drive(self, g):
         """Return (ok, text)."""
