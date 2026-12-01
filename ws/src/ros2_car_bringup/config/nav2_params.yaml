@@ -95,22 +95,22 @@ controller_server:
       # How fast the speed may change (m/s and rad/s per second). Forward and
       # turning use the Gazebo drive's own limits (ros2_car.urdf.xacro), so the
       # imagined drives match what the car can really do.
-      ax_max: 1.0
-      ax_min: -1.0
+      ax_max: 0.5
+      ax_min: -0.5
       ay_max: 3.0
       ay_min: -3.0
-      az_max: 3.0
+      az_max: 1.0
       vx_std: 0.2
       vy_std: 0.2
       wz_std: 0.4
       # --- Speed (Anis tunes) ---
       # Top speed forward / backward (m/s) and turning (rad/s). The Gazebo
-      # drive accepts up to 1.0 m/s and 2.0 rad/s (ros2_car.urdf.xacro);
+      # drive accepts up to 0.5 m/s and 1.0 rad/s (ros2_car.urdf.xacro);
       # asking for more than that does nothing. Faster = overshoots corners.
       vx_max: 0.3
       vx_min: -0.15
       vy_max: 0.0
-      wz_max: 1.5
+      wz_max: 1.0
       iteration_count: 1
       prune_distance: 1.7
       transform_tolerance: 0.1
