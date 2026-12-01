@@ -63,6 +63,7 @@
 
   <material name="dark_grey"><color rgba="0.2 0.2 0.2 1"/></material>
   <material name="black"><color rgba="0.02 0.02 0.02 1"/></material>
+  <material name="rim_metal"><color rgba="0.16 0.17 0.19 1"/></material>
   <material name="cyan"><color rgba="${led} 1"/></material>
 
   <!--
@@ -184,6 +185,19 @@
   <xacro:glow_lamp name="glow_rear_right" x="-0.2" y="-0.15"/>
   <xacro:glow_lamp name="glow_middle" x="0" y="0"/>
 
+  <!-- One rim spoke: a flat bar from the hub outwards, turned "angle" around
+       the axle. Rotating by angle around y moves the bar's x end to
+       (cos, 0, -sin), so its middle sits half a bar out along that line. -->
+  <xacro:property name="spoke_len" value="0.05"/>
+  <xacro:macro name="spoke" params="face_y angle">
+    <visual>
+      <origin xyz="${(0.015 + spoke_len / 2) * cos(angle)} ${face_y} ${-(0.015 + spoke_len / 2) * sin(angle)}"
+              rpy="0 ${angle} 0"/>
+      <geometry><box size="${spoke_len} 0.004 0.013"/></geometry>
+      <material name="rim_metal"/>
+    </visual>
+  </xacro:macro>
+
   <!-- One wheel. Called 4 times below instead of copy-pasting. Each wheel has
        its own mesh, centred on its axle, so it spins with the joint. -->
   <xacro:macro name="wheel" params="name x y">
@@ -191,6 +205,21 @@
       <visual>
         <origin rpy="${y_up}"/>
         <geometry><mesh filename="${meshes}/zeery_wheel_${name}.glb"/></geometry>
+      </visual>
+      <!-- A dark 5-spoke rim and a hub cap on the outer face, only for the
+           eye: the plain tyre looks the same at every angle, so without them
+           the wheel seems not to turn. No collision, so the physics stays the
+           same. -->
+      <xacro:property name="face_y" value="${(wheel_width / 2 + 0.002) * (1 if y > 0 else -1)}"/>
+      <xacro:spoke face_y="${face_y}" angle="0"/>
+      <xacro:spoke face_y="${face_y}" angle="${2 * pi / 5}"/>
+      <xacro:spoke face_y="${face_y}" angle="${4 * pi / 5}"/>
+      <xacro:spoke face_y="${face_y}" angle="${6 * pi / 5}"/>
+      <xacro:spoke face_y="${face_y}" angle="${8 * pi / 5}"/>
+      <visual>
+        <origin xyz="0 ${face_y} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.02" length="0.006"/></geometry>
+        <material name="rim_metal"/>
       </visual>
       <!-- A cylinder stands on z. Roll it 90 degrees so its axle points along y. -->
       <collision>
