@@ -104,9 +104,14 @@
     <!-- 21 kg body + 4 x 1 kg wheels = 25 kg, about what a sidewalk delivery
          robot of this size weighs. The weight sits low (batteries in the
          chassis), so the centre of mass is 20 cm up. Spin resistance is that
-         of a solid box: mass / 12 x (side1^2 + side2^2). -->
+         of a solid box: mass / 12 x (side1^2 + side2^2).
+         The centre of mass sits exactly between the axles (x = 0), not under
+         the box centre (body_x). Step 205b measured why: in a turn in place the
+         heavier axle grips and the other slides around it. 1.4 cm towards the
+         back made the car pivot on its rear axle; at x = 0 it spins on its
+         middle. -->
     <inertial>
-      <origin xyz="${body_x} 0 0.2"/>
+      <origin xyz="0 0 0.2"/>
       <mass value="${body_mass}"/>
       <inertia ixx="${body_mass / 12 * (body_width**2 + body_height**2)}" ixy="0" ixz="0"
                iyy="${body_mass / 12 * (body_length**2 + body_height**2)}" iyz="0"
