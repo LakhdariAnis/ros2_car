@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- A camera fixed high above the garage, looking down at an angle from the south.
+     Only for videos (scenario.launch.py video3d:=true). It is not part of the car.
+     Its pose is set in scenario.launch.py (the spawn tool ignores a pose written here):
+     x 0, y -10, z 12, yaw 1.5708 looks north (+y), pitch 0.876 tilts it down toward the
+     middle of the floor. The south wall is 3.5 m, so the view passes over it. -->
+<sdf version="1.9">
+  <model name="spectator">
+    <static>true</static>
+    <link name="link">
+      <sensor name="camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/spectator/image_raw</topic>
+        <camera>
+          <horizontal_fov>1.2</horizontal_fov>
+          <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>60</far></clip>
+        </camera>
+      </sensor>
+    </link>
+  </model>
+</sdf>

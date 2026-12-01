@@ -30,12 +30,17 @@ def generate_launch_description():
                               description='false = no RViz window'),
         DeclareLaunchArgument('world', default_value='garage',
                               description='world file name in worlds/, without .sdf'),
+        DeclareLaunchArgument('x', default_value='0.0', description='car start x (m)'),
+        DeclareLaunchArgument('y', default_value='0.0', description='car start y (m)'),
+        DeclareLaunchArgument('yaw', default_value='0.0', description='car start heading (rad)'),
         DeclareLaunchArgument('map', default_value='garage',
                               description='map file name in maps/, without .yaml; must match world'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'sim.launch.py')),
             launch_arguments={'world': LaunchConfiguration('world'),
-                              'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
+                              'gui': LaunchConfiguration('gui'), 'rviz': 'false',
+                              'x': LaunchConfiguration('x'), 'y': LaunchConfiguration('y'),
+                              'yaw': LaunchConfiguration('yaw')}.items()),
         # map_server: reads the map .yaml/.pgm and publishes it on /map.
         Node(package='nav2_map_server', executable='map_server', name='map_server',
              parameters=[amcl_params, sim_time, {'yaml_filename': map_yaml}]),
