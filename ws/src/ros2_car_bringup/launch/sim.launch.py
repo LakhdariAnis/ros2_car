@@ -1,6 +1,7 @@
 """Start Gazebo with a world and put the car in it. gui:=false runs without a window.
 
 world:=room opens the old room; the default is the garage.
+x:=, y:=, yaw:= set where the car starts (default: the world origin).
 """
 import os
 
@@ -33,6 +34,9 @@ def generate_launch_description():
                               description='world file name in worlds/, without .sdf'),
         DeclareLaunchArgument('gui', default_value='true',
                               description='false = no Gazebo window'),
+        DeclareLaunchArgument('x', default_value='0.0', description='car start x in the world (m)'),
+        DeclareLaunchArgument('y', default_value='0.0', description='car start y in the world (m)'),
+        DeclareLaunchArgument('yaw', default_value='0.0', description='car start heading (rad)'),
         DeclareLaunchArgument('rviz', default_value='false',
                               description='true = also open RViz with the sensor view'),
         # -r starts the simulation running; -s runs only the simulation "server".
@@ -57,7 +61,9 @@ def generate_launch_description():
         # 0.059 m above the wheel bottoms).
         Node(package='ros_gz_sim', executable='create', output='screen',
              arguments=['-world', world_name, '-name', 'ros2_car',
-                        '-topic', 'robot_description', '-z', '0.075']),
+                        '-topic', 'robot_description', '-z', '0.075',
+                        '-x', LaunchConfiguration('x'), '-y', LaunchConfiguration('y'),
+                        '-Y', LaunchConfiguration('yaw')]),
         # EKF: blends wheels (/odom) and IMU into /odometry/filtered and the
         # odom -> base_link transform. See config/ekf.yaml.
         Node(package='robot_localization', executable='ekf_node', name='ekf_filter_node',
