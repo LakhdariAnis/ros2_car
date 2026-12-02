@@ -6,3 +6,5 @@ sprint/
 CLAUDE.md
 __pycache__/
 recordings/
+docs/
+ws/bags/
