@@ -5,7 +5,7 @@ One node for all cameras. Starts at the first /scenario_status line and runs on 
 a frame is kept only when its stamp is at least 1/30 s after the last kept one, so the video plays
 at real speed whatever the real-time factor was. Writes <out>/<camera>.mp4 (OpenCV avc1) and
 <out>/frames.txt with the frame check. With stills:=true it saves <out>/stills/<camera>.jpg
-after STILL_AFTER simulation seconds and stops.
+after still_after simulation seconds and stops.
 """
 import os
 import queue
@@ -22,7 +22,6 @@ from sensor_msgs.msg import Image
 from std_msgs.msg import String
 
 FPS = 30
-STILL_AFTER = 6.0  # simulation seconds after the first status line
 
 
 class Writer(threading.Thread):
@@ -50,7 +49,8 @@ class FilmRecorder(Node):
         self.cams = self.declare_parameter('cameras', ['follow']).value
         self.stills = self.declare_parameter('stills', False).value
         os.makedirs(os.path.join(self.out, 'stills' if self.stills else '.'), exist_ok=True)
-        self.started = False
+        self.still_after = self.declare_parameter('still_after', 6.0).value  # sim seconds after the first status line
+        self.started = self.stop = False
         self.first = {c: None for c in self.cams}   # stamp of the first kept frame
         self.last = {c: None for c in self.cams}    # stamp of the last kept frame
         self.count = {c: 0 for c in self.cams}
@@ -71,7 +71,7 @@ class FilmRecorder(Node):
         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         if self.first[cam] is None:
             self.first[cam] = t
-        elif t - self.first[cam] < STILL_AFTER and self.stills:
+        elif t - self.first[cam] < self.still_after and self.stills:
             return
         if self.stills:
             if cam in self.done:
@@ -80,7 +80,7 @@ class FilmRecorder(Node):
             self.done.add(cam)
             self.get_logger().info(f'still {cam}')
             if len(self.done) == len(self.cams):
-                raise SystemExit  # stops the node; the launch then shuts the rest down
+                self.stop = True  # main() stops the node; the launch then shuts the rest down
             return
         if self.last[cam] is not None and t - self.last[cam] < 0.9 / FPS:
             return
@@ -114,8 +114,9 @@ def main():
     ex = MultiThreadedExecutor(num_threads=4)
     ex.add_node(node)
     try:
-        ex.spin()
-    except (KeyboardInterrupt, SystemExit, rclpy.executors.ExternalShutdownException):
+        while rclpy.ok() and not node.stop:
+            ex.spin_once(timeout_sec=0.2)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
     finally:
         node.finish()

@@ -28,23 +28,21 @@ class Follow(Node):
         self.up = self.declare_parameter('up', 1.4).value
         self.pitch = self.declare_parameter('pitch', 0.42).value
         self.gz = GzNode()
+        self.last = 0.0
         self.target = self.state = None  # (x, y, yaw)
-        self.last = None
         self.create_subscription(Odometry, '/ground_truth', self.on_truth, 10)
-        self.create_timer(1.0 / RATE, self.step)  # simulation time: one move per simulated frame
 
     def on_truth(self, m):
+        # driven by the true pose itself (about one message per simulated frame), so no wall clock is involved
         p = m.pose.pose
         self.target = (p.position.x, p.position.y, yaw_of(p.orientation))
-
-    def step(self):
-        if self.target is None:
-            return
-        now = self.get_clock().now().nanoseconds * 1e-9
+        now = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
         if self.state is None:
             self.state = list(self.target)
+        elif now - self.last < 1.0 / RATE - 1e-6:
+            return
         else:
-            k = 1 - math.exp(-max(now - self.last, 0.0) / TAU)
+            k = 1 - math.exp(-(now - self.last) / TAU)
             x, y, yaw = self.state
             dyaw = math.atan2(math.sin(self.target[2] - yaw), math.cos(self.target[2] - yaw))
             self.state = [x + k * (self.target[0] - x), y + k * (self.target[1] - y), yaw + k * dyaw]
@@ -59,7 +57,11 @@ class Follow(Node):
         cy, sy, cp, sp = math.cos(yaw / 2), math.sin(yaw / 2), math.cos(self.pitch / 2), math.sin(self.pitch / 2)
         req.orientation.w, req.orientation.x = cy * cp, -sy * sp
         req.orientation.y, req.orientation.z = cy * sp, sy * cp
-        self.gz.request('/world/garage/set_pose', req, Pose, Boolean, 100)
+        ok, rep = self.gz.request('/world/garage/set_pose', req, Pose, Boolean, 1000)
+        self.moves = getattr(self, 'moves', 0) + 1
+        self.bad = getattr(self, 'bad', 0) + (0 if ok and rep.data else 1)
+        if self.moves % 300 == 0:
+            self.get_logger().info(f'follow: {self.moves} moves, {self.bad} failed, car at {x:.2f} {y:.2f} yaw {yaw:.2f}, camera at {req.position.x:.2f} {req.position.y:.2f} {req.position.z:.2f}')
 
 
 def main():

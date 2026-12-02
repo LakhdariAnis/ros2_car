@@ -55,7 +55,9 @@ def build(context):
         PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'scenario.launch.py')),
         launch_arguments={'scenario': name, 'check': 'true'}.items())
     recorder = Node(package='ros2_car_bringup', executable='film_recorder.py', output='screen',
-                    parameters=[{'out': out, 'cameras': gz_cams, 'stills': stills}])
+                    parameters=[{'out': out, 'cameras': gz_cams, 'stills': stills,
+                                 # the lost scenarios are short; the others need time to start driving
+                                 'still_after': 8.0 if name.startswith('lost') else 25.0}])
     actions = [
         from_scenario, *spawn,
         Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen', arguments=bridge),
