@@ -375,7 +375,7 @@
     <include><uri>model://plastic_crate</uri><name>crate_2</name><pose>-0.55 -5.62 1.74 0 0 0</pose></include>
     <include><uri>model://plastic_crate</uri><name>crate_3</name><pose>0.05 -5.55 0 0 0 0.2</pose></include>
     <include><uri>model://wall_clock</uri><name>wall_clock</name><pose>-5.0 5.97 2.45 0 0 0</pose></include>
-    <include><uri>model://garage_tools</uri><name>garage_tools</name><pose>-1.0 5.4 0.92 0 0 0.4</pose></include>
+    <include><uri>model://garage_tools</uri><name>garage_tools</name><pose>-1.0 5.4 0.961 0 0 0.4</pose></include>
     <include><uri>model://electric_drill</uri><name>electric_drill</name><pose>-2.4 0.7 0.915 0 0 1.2</pose></include>
 
     <!-- Office extras Anis asked for: a plant in the corner and a joint half hidden on the desk. -->
@@ -385,15 +385,16 @@
     <!-- Step 208b, easter eggs for the talk. All visual only (no collision), so the lidar and the map
          never see them. Spots come from garage.yaml (easter_eggs). Meshes are made by
          scripts/build_egg_meshes.py. -->
-    <include><uri>model://egg_portal_gun</uri><name>egg_portal_gun</name><pose>-1.6 5.5 0.92 0 0 -2.6</pose></include>
-    <include><uri>model://egg_zippo</uri><name>egg_zippo</name><pose>7.0 5.58 0.9 0 0 0.5</pose></include>
-    <include><uri>model://egg_timimoun_cup</uri><name>egg_timimoun_cup</name><pose>7.25 5.35 0.9 0 0 0.8</pose></include>
+    <include><uri>model://egg_portal_gun</uri><name>egg_portal_gun</name><pose>-1.6 5.33 0.961 0 0 -2.6</pose></include>
+    <include><uri>model://egg_zippo</uri><name>egg_zippo</name><pose>7.0 5.55 0.905 1.5708 0 0.5</pose></include>
+    <include><uri>model://egg_timimoun_cup</uri><name>egg_timimoun_cup</name><pose>7.25 5.35 0.9 0 0 0</pose></include>
     <include><uri>model://egg_books</uri><name>egg_books</name><pose>4.75 5.55 0.82 0 0 0</pose></include>
     <include><uri>model://egg_old_car</uri><name>egg_old_car</name><pose>4.4 5.55 1.2 0 0 0.3</pose></include>
     <include><uri>model://egg_tony_frame</uri><name>egg_tony_frame</name><pose>3.115 4.8 1.7 0 0 0</pose></include>
     <include><uri>model://egg_sleeping_cat</uri><name>egg_sleeping_cat</name><pose>7.3 2.0 0.43 0 0 1.5708</pose></include>
-    <include><uri>model://egg_pickle_rick</uri><name>egg_pickle_rick</name><pose>5.5 -5.5 3.06 0 0 0</pose></include>
-    <!-- Three air vents on the south wall above the pallet rack. The middle one is half open, Pickle Rick is in it. -->
+    <include><uri>model://egg_pickle_rick</uri><name>egg_pickle_rick</name><pose>5.5 -4.44 3.035 0 0 -1.5708</pose></include>
+    <!-- Three air vents on the south wall above the pallet rack. The middle one is half open: Pickle Rick got out
+         and sits on the rack's top front beam. -->
     <model name="egg_air_vents">
       <static>true</static>
       <link name="link">
@@ -415,6 +416,9 @@
           <material><ambient>0.5 0.52 0.54 1</ambient><diffuse>0.5 0.52 0.54 1</diffuse></material></visual>
       </link>
     </model>
+
+    <!-- Old enamel sign "ورشة" (workshop) on the west wall between the two printer bays, above the lidar. -->
+    <include><uri>model://egg_workshop_sign</uri><name>egg_workshop_sign</name><pose>-7.99 -0.75 2.3 0 0 0</pose></include>
 
     <!-- Surfaces (part 8): Poly Haven CC0 textures, repeated every 2 m. Worn concrete floor,
          white-painted brick on the workshop side, painted plaster in the office. -->
