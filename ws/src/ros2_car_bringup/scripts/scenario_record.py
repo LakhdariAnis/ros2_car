@@ -25,6 +25,7 @@ from rclpy.time import Time
 from nav2_msgs.msg import ParticleCloud
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
+from visualization_msgs.msg import Marker, MarkerArray
 from tf2_ros import Buffer, TransformListener
 
 W, H, FPS = 1280, 720, 10
@@ -35,7 +36,7 @@ LATCHED = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 BEST_EFFORT = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
 BGR = dict(bg=(40, 36, 34), free=(250, 250, 250), unknown=(205, 205, 205), wall=(30, 30, 30),
            car=(150, 100, 60), truth=(60, 200, 60), scan=(40, 40, 230), cloud=(30, 120, 255),
-           plan=(60, 190, 60), box=(220, 40, 200), title=(50, 215, 255), text=(255, 255, 255))
+           plan=(60, 190, 60), box=(220, 40, 200), graph=(200, 150, 0), title=(50, 215, 255), text=(255, 255, 255))
 
 
 def w2p(x, y):
@@ -59,6 +60,7 @@ class Record(Node):
         self.status = ''
         self.saved = None  # latest /map as (grid, resolution, origin x, origin y)
         self.scan = self.cloud = self.plan = self.costmap = self.truth = None
+        self.graph = {}  # slam_toolbox pose graph markers, by (namespace, id)
         self.tf = Buffer()
         TransformListener(self.tf, self)
         self.create_subscription(OccupancyGrid, '/map', self.on_map, LATCHED)
@@ -68,6 +70,7 @@ class Record(Node):
         self.create_subscription(Path, '/plan', lambda m: setattr(self, 'plan', m), 1)
         self.create_subscription(Odometry, '/ground_truth', lambda m: setattr(self, 'truth', (
             m.pose.pose.position.x, m.pose.pose.position.y, yaw_of(m.pose.pose.orientation))), 10)
+        self.create_subscription(MarkerArray, '/slam_toolbox/graph_visualization', self.on_graph, 10)
         self.create_subscription(String, '/scenario_status', lambda m: setattr(self, 'status', m.data), LATCHED)
         self.create_timer(1.0 / FPS, self.frame)  # sim time: the video runs at simulation speed
         self.get_logger().info(f'recording to {out}')
@@ -86,6 +89,15 @@ class Record(Node):
         if x1 > x0 and y1 > y0:
             layer[y0:y1, x0:x1] = img[y0 - py:y1 - py, x0 - px:x1 - px]
         self.layer = layer
+
+    def on_graph(self, msg):
+        for m in msg.markers:
+            if m.action == Marker.DELETEALL:
+                self.graph.clear()
+            elif m.action == Marker.DELETE:
+                self.graph.pop((m.ns, m.id), None)
+            else:
+                self.graph[(m.ns, m.id)] = m
 
     def belief(self):
         try:
@@ -117,6 +129,13 @@ class Record(Node):
                 if 0 <= gj < grid.shape[0] and 0 <= gi < grid.shape[1] and grid[gj, gi] == 0:
                     cv2.circle(img, w2p(x, y), 2, BGR['box'], -1)
         pose = self.belief()
+        # Pose graph: a line per edge (measured move), a dot per node (saved car pose).
+        for m in self.graph.values():
+            if m.type == Marker.LINE_LIST:
+                for a, b in zip(m.points[::2], m.points[1::2]):
+                    cv2.line(img, w2p(a.x, a.y), w2p(b.x, b.y), BGR['graph'], 1, cv2.LINE_AA)
+            else:
+                cv2.circle(img, w2p(m.pose.position.x, m.pose.position.y), 3, BGR['graph'], -1)
         if self.plan is not None and self.plan.poses:
             pts = np.array([w2p(p.pose.position.x, p.pose.position.y) for p in self.plan.poses], np.int32)
             cv2.polylines(img, [pts], False, BGR['plan'], 2, cv2.LINE_AA)
@@ -143,7 +162,8 @@ class Record(Node):
                 (BGR['scan'], 'red dots: what the lidar sees'),
                 (BGR['cloud'], 'orange dots: AMCL guesses (particles)'),
                 (BGR['plan'], 'green line: route from Nav2'),
-                (BGR['box'], 'magenta dots: new obstacle')]):
+                (BGR['box'], 'magenta dots: new obstacle'),
+                (BGR['graph'], 'teal dots and lines: SLAM pose graph')]):
             cv2.circle(img, (845, TOP + 30 + 34 * k), 7, colour, -1)
             cv2.putText(img, text, (865, TOP + 36 + 34 * k), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
                         BGR['text'], 1, cv2.LINE_AA)
