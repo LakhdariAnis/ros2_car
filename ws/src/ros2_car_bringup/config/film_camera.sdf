@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- One film camera (simulation only, not part of the car): a copy of spectator.sdf at 1920x1080, 30 fps.
+     film.launch.py fills in @NAME@ and @FOV@ for each camera and gives the pose to the spawn tool. -->
+<sdf version="1.9">
+  <model name="film_@NAME@">
+    <static>true</static>
+    <link name="link">
+      <sensor name="camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <topic>/film/@NAME@/image_raw</topic>
+        <camera>
+          <horizontal_fov>@FOV@</horizontal_fov>
+          <image><width>1920</width><height>1080</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>80</far></clip>
+        </camera>
+      </sensor>
+    </link>
+  </model>
+</sdf>
