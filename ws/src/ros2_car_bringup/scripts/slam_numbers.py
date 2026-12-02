@@ -13,8 +13,10 @@ Live, or on a bag replay (ros2 bag play <bag> --clock):
 import math
 
 import rclpy
+from rclpy.clock import Clock
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformListener
 
@@ -36,8 +38,11 @@ class SlamNumbers(Node):
         self.distance = 0.0     # metres driven, summed from /odom
         self.first_move = self.last_move = None  # seconds
         self.waiting = 0
+        self.t0 = None  # first time map -> odom was seen: times print from here
         self.create_subscription(Odometry, '/odom', self.on_odom, 10)
-        self.create_timer(0.1, self.check_fix)
+        # Computer clock, not sim time: with no simulation there is no /clock, and the
+        # "waiting" line must still print.
+        self.create_timer(0.1, self.check_fix, clock=Clock())
 
     def on_odom(self, msg):
         p = msg.pose.pose.position
@@ -59,13 +64,14 @@ class SlamNumbers(Node):
             self.waiting += 1
             return
         fix = (tr.translation.x, tr.translation.y, yaw_of(tr.rotation))
+        now = self.get_clock().now().nanoseconds * 1e-9
+        self.t0 = self.t0 or now
         if self.last_fix is not None:
             jump = math.dist(fix[:2], self.last_fix[:2])
             if jump > JUMP:
                 turn = math.degrees(math.atan2(math.sin(fix[2] - self.last_fix[2]),
                                                math.cos(fix[2] - self.last_fix[2])))
-                now = self.get_clock().now().nanoseconds * 1e-9
-                print(f't={now:.1f} s  map -> odom jumped {jump * 100:.1f} cm, {turn:+.2f} deg', flush=True)
+                print(f't={now - self.t0:.1f} s  map -> odom jumped {jump * 100:.1f} cm, {turn:+.2f} deg', flush=True)
                 self.jumps.append(jump)
         self.last_fix = fix
 
@@ -78,11 +84,13 @@ class SlamNumbers(Node):
 
 
 def main():
-    rclpy.init()
+    # Our own Ctrl+C: ROS's handler would shut ROS down while spin still runs.
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node = SlamNumbers()
     try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
+        while True:  # short rounds, so Ctrl+C is seen even when no message comes
+            rclpy.spin_once(node, timeout_sec=0.5)
+    except KeyboardInterrupt:
         pass
     finally:
         node.summary()
