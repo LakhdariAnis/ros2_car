@@ -235,15 +235,20 @@ def paint_cup(scene):
 
 
 def flat_colors(scene):
-    """Drop the textures (the file repeats them for each of its 156 parts) and keep each part's colour.
-    Parts of the same colour are joined into one mesh, so Gazebo draws a few meshes, not 156."""
-    groups = {}
-    for g in scene.geometry.values():
-        groups.setdefault(tuple(g.visual.material.main_color), []).append(g)
-    joined = trimesh.Scene()
+    """The file has 156 parts. Parts with a plain colour are joined per colour into one mesh with a
+    material of that colour (Gazebo ignores per-vertex colours, so it must be a material).
+    Parts with a texture keep it (trimesh saves it as PNG; Gazebo cannot read the file's WebP)."""
+    groups, joined = {}, trimesh.Scene()
+    for key, g in scene.geometry.items():
+        mat = g.visual.material
+        if getattr(mat, 'baseColorTexture', None) is not None:
+            joined.add_geometry(g, geom_name=key)
+        else:
+            groups.setdefault(tuple(int(c) for c in mat.main_color), []).append(g)
     for i, (color, parts) in enumerate(groups.items()):
         m = trimesh.util.concatenate([trimesh.Trimesh(p.vertices, p.faces, process=False) for p in parts])
-        m.visual = trimesh.visual.ColorVisuals(mesh=m, face_colors=color)
+        m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
+            baseColorFactor=color, metallicFactor=0.0, roughnessFactor=0.6))
         joined.add_geometry(m, geom_name=f'part_{i}')
     return joined
 
