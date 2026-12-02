@@ -2,6 +2,7 @@
 
 world:=room opens the old room; the default is the garage.
 x:=, y:=, yaw:= set where the car starts (default: the world origin).
+imu_drift:=0.3 adds a fake gyro drift in deg/s (talk only, default 0 = off).
 """
 import os
 
@@ -9,7 +10,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess
 from launch.conditions import IfCondition
-from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
@@ -28,6 +29,7 @@ def generate_launch_description():
     ekf = os.path.join(get_package_share_directory('ros2_car_bringup'),
                        'config', 'ekf.yaml')
     gui = LaunchConfiguration('gui')
+    drift = LaunchConfiguration('imu_drift')
 
     return LaunchDescription([
         DeclareLaunchArgument('world', default_value='garage',
@@ -39,6 +41,8 @@ def generate_launch_description():
         DeclareLaunchArgument('yaw', default_value='0.0', description='car start heading (rad)'),
         DeclareLaunchArgument('rviz', default_value='false',
                               description='true = also open RViz with the sensor view'),
+        DeclareLaunchArgument('imu_drift', default_value='0',
+                              description='fake gyro drift in deg/s for the talk (0 = off)'),
         # -r starts the simulation running; -s runs only the simulation "server".
         ExecuteProcess(cmd=['gz', 'sim', '-r', '-s', world], output='screen'),
         # The window (-g) is a separate program, so if it crashes the simulation
@@ -67,7 +71,12 @@ def generate_launch_description():
         # EKF: blends wheels (/odom) and IMU into /odometry/filtered and the
         # odom -> base_link transform. See config/ekf.yaml.
         Node(package='robot_localization', executable='ekf_node', name='ekf_filter_node',
-             output='screen', parameters=[ekf]),
+             output='screen', parameters=[ekf, {'imu0': PythonExpression(
+                 ["'/imu/data_drift' if ", drift, " != 0 else '/imu/data'"])}]),
+        # Only for the talk: a gyro that drifts, so a loop closure has something to fix.
+        Node(package='ros2_car_bringup', executable='imu_drift.py',
+             parameters=[{'deg_per_s': PythonExpression(['float(', drift, ')']), 'use_sim_time': True}],
+             condition=IfCondition(PythonExpression([drift, ' != 0']))),
         # RViz shows what ROS 2 receives: lidar dots, camera picture, the car.
         Node(package='rviz2', executable='rviz2', arguments=['-d', rviz_config],
              parameters=[{'use_sim_time': True}], condition=IfCondition(LaunchConfiguration('rviz'))),

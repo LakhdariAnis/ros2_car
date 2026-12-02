@@ -41,6 +41,14 @@ Visualization Manager:
       Style: Flat Squares
       Color Transformer: FlatColor
       Color: 255; 0; 0
+    # The pose graph from slam_toolbox: a dot per saved car pose (node) and a
+    # line per measured move between two poses (edge). Loop closures add
+    # lines back to old dots, and then the whole graph shifts a little.
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Pose graph
+      Enabled: true
+      Topic:
+        Value: /slam_toolbox/graph_visualization
   Tools:
     - Class: rviz_default_plugins/MoveCamera
   Views:
