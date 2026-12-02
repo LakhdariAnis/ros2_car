@@ -26,12 +26,15 @@ def generate_launch_description():
                               description='false = no Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true',
                               description='false = no RViz window'),
+        DeclareLaunchArgument('imu_drift', default_value='0',
+                              description='fake gyro drift in deg/s, to show a loop closure (0 = off)'),
         # Gazebo, the car, the bridge. rviz stays off here; this file opens its
         # own RViz with the map layout.
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'sim.launch.py')),
             launch_arguments={'world': LaunchConfiguration('world'),
-                              'gui': LaunchConfiguration('gui'), 'rviz': 'false'}.items()),
+                              'gui': LaunchConfiguration('gui'), 'rviz': 'false',
+                              'imu_drift': LaunchConfiguration('imu_drift')}.items()),
         # slam_toolbox: reads /scan and odom -> base_link, publishes /map and
         # the map -> odom correction. "async" = it may skip scans when busy,
         # so the car never waits for the mapper. Its own launch file is used
