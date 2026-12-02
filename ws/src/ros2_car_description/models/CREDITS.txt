@@ -52,5 +52,5 @@ egg_books: "Books and magazines", Sketchfab, CC BY
 egg_tony_frame: "Fancy picture frame", Sketchfab, CC BY; the picture is a photo supplied by Anis
 egg_coffee_machine: "Free Stylized Coffee Machine" by mah.in, https://sketchfab.com/3d-models/20e33a6eca224b22a2920868003d5532, CC BY
 egg_sleeping_cat: "Sleeping Cat On The Bed - 3D scan", https://sketchfab.com/models/ae07a741be6944e8ba5e2657069d3aaf, CC BY
-egg_old_car: "robotic car with arm", 3D model of Anis's old car built by a friend; the loose arm removed, textures replaced by each part's colour
+egg_old_car: "robotic car with arm", 3D model of Anis's old car built by a friend; the loose arm removed, plain colours kept as materials, the few textures saved as PNG (Gazebo cannot read WebP)
 egg_workshop_sign: old enamel sign "ورشة", drawn by scripts/build_egg_meshes.py (Noto fonts, SIL OFL)
