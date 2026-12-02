@@ -168,7 +168,7 @@
     <include><uri>model://pc_setup</uri><name>pc_setup</name><pose>6.1 5.55 0.9 0 0 -1.5708</pose></include>
     <include><uri>model://garden_chair</uri><name>office_chair</name><pose>6.1 4.85 0 0 0 3.1416</pose></include>
     <include><uri>model://Desk</uri><name>coffee_table</name><pose>5.9 0.3 0 0 0 1.5708</pose></include>
-    <include><uri>model://Coffee_Maker</uri><name>coffee_maker</name><pose>5.9 0.3 0.55 0 0 1.5708</pose></include>
+    <include><uri>model://egg_coffee_machine</uri><name>coffee_maker</name><pose>5.9 0.3 0.55 0 0 1.5708</pose></include>
     <include><uri>model://Bookshelf</uri><name>bookshelf_1</name><pose>4.65 5.75 0 0 0 0</pose></include>
     <include><uri>model://Bookshelf</uri><name>bookshelf_2</name><pose>4.6 0.25 0 0 0 3.1416</pose></include>
     <include><uri>model://Sofa</uri><name>sofa</name><pose>7.45 2.0 0 0 0 3.1416</pose></include>
@@ -381,6 +381,40 @@
     <!-- Office extras Anis asked for: a plant in the corner and a joint half hidden on the desk. -->
     <include><uri>model://egg_potted_leaf</uri><name>office_plant</name><pose>7.45 0.55 0 0 0 0.5</pose></include>
     <include><uri>model://egg_paper_roll</uri><name>egg_paper_roll</name><pose>6.75 5.6 0.92 0 1.5708 0.3</pose></include>
+
+    <!-- Step 208b, easter eggs for the talk. All visual only (no collision), so the lidar and the map
+         never see them. Spots come from garage.yaml (easter_eggs). Meshes are made by
+         scripts/build_egg_meshes.py. -->
+    <include><uri>model://egg_portal_gun</uri><name>egg_portal_gun</name><pose>-1.6 5.5 0.92 0 0 -2.6</pose></include>
+    <include><uri>model://egg_zippo</uri><name>egg_zippo</name><pose>7.0 5.58 0.9 0 0 0.5</pose></include>
+    <include><uri>model://egg_timimoun_cup</uri><name>egg_timimoun_cup</name><pose>7.25 5.35 0.9 0 0 0.8</pose></include>
+    <include><uri>model://egg_books</uri><name>egg_books</name><pose>4.75 5.55 0.82 0 0 0</pose></include>
+    <include><uri>model://egg_old_car</uri><name>egg_old_car</name><pose>4.4 5.55 1.2 0 0 0.3</pose></include>
+    <include><uri>model://egg_tony_frame</uri><name>egg_tony_frame</name><pose>3.115 4.8 1.7 0 0 0</pose></include>
+    <include><uri>model://egg_sleeping_cat</uri><name>egg_sleeping_cat</name><pose>7.3 2.0 0.43 0 0 1.5708</pose></include>
+    <include><uri>model://egg_pickle_rick</uri><name>egg_pickle_rick</name><pose>5.5 -5.5 3.06 0 0 0</pose></include>
+    <!-- Three air vents on the south wall above the pallet rack. The middle one is half open, Pickle Rick is in it. -->
+    <model name="egg_air_vents">
+      <static>true</static>
+      <link name="link">
+        <visual name="frame_l"><pose>4.5 -5.885 3.25 0 0 0</pose><geometry><box><size>0.72 0.03 0.36</size></box></geometry>
+          <material><ambient>0.62 0.64 0.66 1</ambient><diffuse>0.62 0.64 0.66 1</diffuse></material></visual>
+        <visual name="slat_l1"><pose>4.5 -5.865 3.15 0 0 0</pose><geometry><box><size>0.64 0.015 0.025</size></box></geometry><material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+        <visual name="slat_l2"><pose>4.5 -5.865 3.25 0 0 0</pose><geometry><box><size>0.64 0.015 0.025</size></box></geometry><material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+        <visual name="slat_l3"><pose>4.5 -5.865 3.35 0 0 0</pose><geometry><box><size>0.64 0.015 0.025</size></box></geometry><material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+        <visual name="frame_r"><pose>6.5 -5.885 3.25 0 0 0</pose><geometry><box><size>0.72 0.03 0.36</size></box></geometry>
+          <material><ambient>0.62 0.64 0.66 1</ambient><diffuse>0.62 0.64 0.66 1</diffuse></material></visual>
+        <visual name="slat_r1"><pose>6.5 -5.865 3.15 0 0 0</pose><geometry><box><size>0.64 0.015 0.025</size></box></geometry><material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+        <visual name="slat_r2"><pose>6.5 -5.865 3.25 0 0 0</pose><geometry><box><size>0.64 0.015 0.025</size></box></geometry><material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+        <visual name="slat_r3"><pose>6.5 -5.865 3.35 0 0 0</pose><geometry><box><size>0.64 0.015 0.025</size></box></geometry><material><ambient>0.3 0.3 0.32 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+        <visual name="frame_m"><pose>5.5 -5.885 3.25 0 0 0</pose><geometry><box><size>0.72 0.03 0.36</size></box></geometry>
+          <material><ambient>0.62 0.64 0.66 1</ambient><diffuse>0.62 0.64 0.66 1</diffuse></material></visual>
+        <visual name="hole_m"><pose>5.5 -5.868 3.25 0 0 0</pose><geometry><box><size>0.64 0.015 0.30</size></box></geometry>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse></material></visual>
+        <visual name="flap_m"><pose>5.5 -5.735 3.29 1.25 0 0</pose><geometry><box><size>0.64 0.015 0.32</size></box></geometry>
+          <material><ambient>0.5 0.52 0.54 1</ambient><diffuse>0.5 0.52 0.54 1</diffuse></material></visual>
+      </link>
+    </model>
 
     <!-- Surfaces (part 8): Poly Haven CC0 textures, repeated every 2 m. Worn concrete floor,
          white-painted brick on the workshop side, painted plaster in the office. -->
