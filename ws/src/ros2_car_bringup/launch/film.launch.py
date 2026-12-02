@@ -55,7 +55,9 @@ def build(context):
         PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'scenario.launch.py')),
         launch_arguments={'scenario': name, 'check': 'true'}.items())
     recorder = Node(package='ros2_car_bringup', executable='film_recorder.py', output='screen',
-                    parameters=[{'out': out, 'cameras': gz_cams, 'stills': stills}])
+                    parameters=[{'out': out, 'cameras': gz_cams, 'stills': stills,
+                                 # the lost scenarios are short; the others need time to start driving
+                                 'still_after': 8.0 if name.startswith('lost') else 25.0}])
     actions = [
         from_scenario, *spawn,
         Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen', arguments=bridge),
@@ -68,8 +70,12 @@ def build(context):
             '--req', f'real_time_factor: {rtf}'], output='screen')]))
     if 'follow' in gz_cams:
         f = plan['cameras']['follow']
+        tracked = [c for c in gz_cams if plan['cameras'][c].get('track')]
         actions.append(Node(package='ros2_car_bringup', executable='film_follow.py', output='screen',
-                            parameters=[{'back': f['back'], 'up': f['up'], 'pitch': f['pitch']}]))
+                            parameters=[{'back': f['back'], 'up': f['up'], 'pitch': f['pitch'],
+                                         'track': tracked,  # fixed spots that turn toward the car
+                                         'track_xyz': [float(plan['cameras'][c][k]) for c in tracked
+                                                       for k in ('x', 'y', 'z')]}]))
     if 'map' in names:
         # the map view comes from the existing scenario_record.py (1280x720, 10 fps)
         actions.append(Node(package='ros2_car_bringup', executable='scenario_record.py',

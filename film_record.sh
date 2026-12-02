@@ -29,7 +29,7 @@ for s in "${scenarios[@]}"; do
     verdict=$(grep -E '^(\[[^]]*\] )?(PASS|FAIL) ' "$dir/run.log" | grep -oE '(PASS|FAIL)' | tail -1)
     verdict=${verdict:-FAIL}
     if $stills; then
-      [ -f "$dir/map.mp4" ] && ffmpeg -v error -y -sseof -1 -i "$dir/map.mp4" -frames:v 1 -update 1 "$dir/stills/map.jpg"
+      [ -f "$dir/map.mp4" ] && ffmpeg -nostdin -v error -y -sseof -1 -i "$dir/map.mp4" -frames:v 1 -update 1 "$dir/stills/map.jpg"
       frames="$(ls "$dir/stills" 2>/dev/null | wc -l) stills"; break
     fi
     # frame check: every camera must hold simulation seconds x 30 frames, give or take 2 %
