@@ -45,7 +45,7 @@ easter_eggs:
   bookshelf: {x: 4.65, y: 5.75, z: 1.2}         # old car tribute, books
   desk_top: {x: 6.9, y: 5.4, z: 0.9}            # lighter, Timimoun tea cup, second screen
   workshop_corner: {x: -7.3, y: -5.3, z: 0.0}   # free floor corner behind bay 2
-  built:
+  built:   # step 208b: portal gun, Pickle Rick + 3 vents, lighter, tea cup, books, old car, Tony frame, cat, coffee machine
     office_plant: {x: 7.45, y: 0.55}
     joint: {x: 6.75, y: 5.6}
 

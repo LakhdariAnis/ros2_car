@@ -42,3 +42,14 @@ garden_chair: by kuuttisiitonen, Sketchfab, https://sketchfab.com/3d-models/6808
 
 The simulated car (meshes/zeery_*.glb), not a static world model:
 ZEERY Autonomous Delivery Robot: by eltayerkebulan, Sketchfab, https://sketchfab.com/3d-models/zeery-autonomous-delivery-robot-351bfef8e7f6496ea78a72f0b45e1d12, CC BY 4.0; lettering and the second robot removed, recoloured slate blue, wheels split off by scripts/build_car_mesh.py. The car is a simulation built with this model; there is no real ZEERY robot in this project.
+
+Easter eggs (step 208b), built from the GLB files by scripts/build_egg_meshes.py (visual only, no collision):
+egg_portal_gun: "Portal Gun (Rick and Morty)", Sketchfab, https://sketchfab.com/models/ac3226c6b9e64142af2065409f0162ee, CC BY
+egg_pickle_rick: "Pickle Rick (Multiversus)", Sketchfab, CC BY; rat, outline shells and bandage removed, frozen in one pose
+egg_zippo: "Zippo lighter", Sketchfab, CC BY; flame, sparks and wick glow removed, lid open
+egg_timimoun_cup: "Paper coffee cup", Sketchfab, CC BY; repainted yellow with Arabic text (Timimoun tea), white lid
+egg_books: "Books and magazines", Sketchfab, CC BY
+egg_tony_frame: "Fancy picture frame", Sketchfab, CC BY; the picture is a photo supplied by Anis
+egg_coffee_machine: "Free Stylized Coffee Machine" by mah.in, https://sketchfab.com/3d-models/20e33a6eca224b22a2920868003d5532, CC BY
+egg_sleeping_cat: "Sleeping Cat On The Bed - 3D scan", https://sketchfab.com/models/ae07a741be6944e8ba5e2657069d3aaf, CC BY
+egg_old_car: "robotic car with arm", 3D model of Anis's old car built by a friend; textures dropped, mesh thinned to 25 %, arm lowered onto the body
