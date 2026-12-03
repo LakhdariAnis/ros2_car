@@ -2,9 +2,11 @@
 
 A delivery robot that maps a garage, finds itself on the map and drives to stations on its own, **in simulation**. Built with ROS 2 Jazzy, Gazebo Harmonic, slam_toolbox and Nav2, running in Docker. Nothing here runs on a real car.
 
-![The car drives to the dock; a box drops into the aisle and Nav2 plans around it](media/obstacle.gif)
 
-*Gazebo 3D view of the obstacle scenario, sped up about 5x. The box is not on the map: the lidar sees it and Nav2 plans around it.*
+
+https://github.com/user-attachments/assets/3e5eb1c9-2be6-42a4-beac-439cafcc24c4
+
+*58 s cut of the five test scenarios. Simulation only. Left: Gazebo 3D view. Right: the robot's map.*
 
 ## What works
 
